@@ -1,0 +1,3164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Raksha – Emergency Supply Swarm | Rajampet, Annamayya District</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            navy: {
+              950: '#041021',
+              900: '#071a33',
+              800: '#0d264a',
+              700: '#143566',
+              600: '#1c4685',
+            },
+            alertred: '#e53935',
+            alertorange: '#ff8f1f',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    :root {
+      --bg-navy: #071a33;
+      --card-navy: #0d264a;
+      --border-navy: #1e4278;
+      --red: #e53935;
+      --orange: #ff8f1f;
+    }
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: #030c1a;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Noto Sans Telugu", sans-serif;
+      overflow-x: hidden;
+    }
+    .app-shell {
+      background-color: #071a33;
+      min-height: 100vh;
+      max-width: 480px;
+      margin: 0 auto;
+      position: relative;
+      padding-bottom: 92px;
+      box-shadow: 0 0 40px rgba(0, 0, 0, 0.7);
+      overflow-x: hidden;
+    }
+    .btn-56 {
+      min-height: 56px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      font-weight: 700;
+      border-radius: 0.875rem;
+      transition: transform 0.12s ease, filter 0.15s ease, background-color 0.15s ease;
+      cursor: pointer;
+    }
+    .btn-56:active {
+      transform: scale(0.97);
+    }
+    .card-surface {
+      background: linear-gradient(180deg, #0e284d 0%, #0a203e 100%);
+      border: 1px solid #1e447a;
+      border-radius: 1rem;
+    }
+    @keyframes pulseRing {
+      0% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(229, 57, 53, 0.75); }
+      70% { transform: scale(1.02); box-shadow: 0 0 0 18px rgba(229, 57, 53, 0); }
+      100% { transform: scale(0.96); box-shadow: 0 0 0 0 rgba(229, 57, 53, 0); }
+    }
+    .sos-pulse {
+      animation: pulseRing 2s infinite;
+    }
+    @keyframes riverFlow {
+      from { stroke-dashoffset: 40; }
+      to { stroke-dashoffset: 0; }
+    }
+    .river-animate {
+      stroke-dasharray: 12 8;
+      animation: riverFlow 2.2s linear infinite;
+    }
+    @keyframes rainDrop {
+      0% { transform: translateY(-6px); opacity: 0; }
+      40% { opacity: 0.85; }
+      100% { transform: translateY(14px); opacity: 0; }
+    }
+    .rain-line {
+      animation: rainDrop 1s linear infinite;
+    }
+    @keyframes routeDash {
+      from { stroke-dashoffset: 24; }
+      to { stroke-dashoffset: 0; }
+    }
+    .route-flow {
+      stroke-dasharray: 8 4;
+      animation: routeDash 1s linear infinite;
+    }
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .screen-enter {
+      animation: fadeSlideUp 0.2s ease-out;
+    }
+    @keyframes swarmBeat {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(255, 143, 31, 0.45); }
+      50% { box-shadow: 0 0 0 8px rgba(255, 143, 31, 0); }
+    }
+    .agent-active {
+      animation: swarmBeat 1.5s infinite;
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+  </style>
+</head>
+<body>
+  <div id="app" class="app-shell">
+    <!-- Sticky Flood Alert Banner -->
+    <header class="sticky top-0 z-40 bg-[#071a33]/95 backdrop-blur border-b border-[#1e447a]">
+      <!-- Top Government Identity & Offline/Lang Bar -->
+      <div class="flex items-center justify-between px-3 py-2 bg-[#041021] border-b border-[#143566]">
+        <div class="flex items-center gap-2 min-w-0">
+          <!-- Custom APSDMA / Raksha SVG Emblem -->
+          <svg class="w-8 h-8 shrink-0" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <circle cx="20" cy="20" r="18" fill="#0d264a" stroke="#ff8f1f" stroke-width="2"/>
+            <path d="M20 6L30 11V20C30 26.5 25.5 31.8 20 34C14.5 31.8 10 26.5 10 20V11L20 6Z" fill="#e53935" fill-opacity="0.2" stroke="#ff8f1f" stroke-width="1.8"/>
+            <path d="M13 22C15.5 19.5 17.5 23 20 20.5C22.5 18 24.5 22.5 27 20" stroke="#38bdf8" stroke-width="2" stroke-linecap="round"/>
+            <circle cx="20" cy="14" r="3" fill="#ff8f1f"/>
+          </svg>
+          <div class="leading-tight truncate">
+            <div class="text-sm font-extrabold tracking-wide text-white truncate" id="hdr-title">RAKSHA • రక్ష</div>
+            <div class="text-[10px] text-amber-300 font-semibold truncate" id="hdr-sub">Annamayya Dist • Rajampet</div>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button id="btn-offline-sim" onclick="toggleSimulatedOffline()" title="Toggle Offline Mode"
+            class="px-2 py-1.5 rounded-lg text-[11px] font-bold border border-[#285391] bg-[#0d264a] text-sky-200 hover:bg-[#143566] min-h-[38px]">
+            <span id="offline-pill-label">📶 Online</span>
+          </button>
+          <button id="btn-lang-toggle" onclick="toggleLanguage()"
+            class="px-2.5 py-1.5 rounded-lg text-xs font-extrabold bg-[#ff8f1f] text-[#071a33] hover:brightness-110 min-h-[38px]">
+            తెలుగు
+          </button>
+          <button onclick="navigate('alerts')" aria-label="Alerts"
+            class="relative px-2.5 py-1.5 rounded-lg bg-[#143566] border border-[#2c599d] text-white min-h-[38px]">
+            🔔
+            <span id="alert-badge" class="absolute -top-1 -right-1 bg-[#e53935] text-white text-[10px] font-extrabold rounded-full px-1.5 py-0.5 leading-none">4</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Sticky Red Flood Banner -->
+      <div class="bg-[#e53935] text-white px-3 py-2 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="text-lg shrink-0 animate-pulse">🚨</span>
+          <div class="min-w-0">
+            <div class="text-xs font-extrabold uppercase tracking-wide truncate" id="banner-status">
+              RED ALERT: CHEYYERU RIVER +0.4m ABOVE DANGER
+            </div>
+            <div class="text-[11px] text-red-100 truncate" id="banner-sub">
+              Nandalur Bridge &amp; Pulivendla Rd flooded
+            </div>
+          </div>
+        </div>
+        <button onclick="call112()" class="shrink-0 bg-white text-[#b71c1c] font-extrabold text-xs px-3 py-2 rounded-lg shadow flex items-center gap-1 min-h-[42px]">
+          📞 <span id="btn-call-112-label">112</span>
+        </button>
+      </div>
+
+      <!-- Offline Banner (shown when offline) -->
+      <div id="offline-banner" class="hidden bg-amber-500 text-[#071a33] px-3 py-2 text-xs font-extrabold flex items-center justify-between gap-2">
+        <span id="offline-banner-text">📡 You are offline. Requests are queued and will auto-send when connected.</span>
+        <span id="offline-queue-badge" class="bg-[#071a33] text-amber-300 px-2 py-0.5 rounded-full shrink-0">0 queued</span>
+      </div>
+
+      <!-- Quick Screen Switcher Strip (all 8 screens <= 1 tap) -->
+      <nav aria-label="All Screens" class="flex items-center gap-1.5 overflow-x-auto no-scrollbar px-3 py-2 bg-[#091f3d] border-t border-[#163a6e]">
+        <button onclick="navigate('home')" data-nav-pill="home" class="nav-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border"></button>
+        <button onclick="navigate('help')" data-nav-pill="help" class="nav-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border"></button>
+        <button onclick="navigate('map')" data-nav-pill="map" class="nav-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border"></button>
+        <button onclick="navigate('route')" data-nav-pill="route" class="nav-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border"></button>
+        <button onclick="navigate('swarm')" data-nav-pill="swarm" class="nav-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border"></button>
+        <button onclick="navigate('chat')" data-nav-pill="chat" class="nav-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border"></button>
+        <button onclick="navigate('dashboard')" data-nav-pill="dashboard" class="nav-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border"></button>
+        <button onclick="navigate('alerts')" data-nav-pill="alerts" class="nav-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border"></button>
+      </nav>
+    </header>
+
+    <!-- Main Dynamic Screen Container -->
+    <main id="screen-container" class="px-3 pt-3 pb-4 space-y-4">
+      <!-- Rendered by JS -->
+    </main>
+
+    <!-- Footer Disclaimer -->
+    <footer class="px-4 py-3 text-center text-[11px] text-slate-400 border-t border-[#143566] mt-4">
+      <p id="footer-disclaimer">Simulated demo data for Rajampet, Annamayya District • For real emergencies call 112 immediately.</p>
+    </footer>
+
+    <!-- Bottom Navigation Bar (5 primary icon-first tabs >= 56px) -->
+    <nav aria-label="Bottom Navigation" class="fixed bottom-0 left-1/2 -translate-x-1/2 w-full max-w-[480px] z-40 bg-[#041021]/95 backdrop-blur border-t border-[#1e447a] grid grid-cols-5 px-1 py-1">
+      <button onclick="navigate('home')" data-bottom-nav="home" class="bottom-tab min-h-[58px] flex flex-col items-center justify-center rounded-xl text-[11px] font-bold gap-0.5">
+        <span class="text-xl leading-none">🏠</span>
+        <span class="tab-label">Home</span>
+      </button>
+      <button onclick="navigate('help')" data-bottom-nav="help" class="bottom-tab min-h-[58px] flex flex-col items-center justify-center rounded-xl text-[11px] font-bold gap-0.5">
+        <span class="text-xl leading-none">🆘</span>
+        <span class="tab-label">Help</span>
+      </button>
+      <button onclick="navigate('map')" data-bottom-nav="map" class="bottom-tab min-h-[58px] flex flex-col items-center justify-center rounded-xl text-[11px] font-bold gap-0.5">
+        <span class="text-xl leading-none">🗺️</span>
+        <span class="tab-label">Map</span>
+      </button>
+      <button onclick="navigate('chat')" data-bottom-nav="chat" class="bottom-tab min-h-[58px] flex flex-col items-center justify-center rounded-xl text-[11px] font-bold gap-0.5">
+        <span class="text-xl leading-none">🤖</span>
+        <span class="tab-label">Raksha AI</span>
+      </button>
+      <button onclick="navigate('dashboard')" data-bottom-nav="dashboard" class="bottom-tab min-h-[58px] flex flex-col items-center justify-center rounded-xl text-[11px] font-bold gap-0.5">
+        <span class="text-xl leading-none">📊</span>
+        <span class="tab-label">Control</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- SOS Quick Modal -->
+  <div id="sos-modal" class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-end sm:items-center justify-center p-3">
+    <div class="w-full max-w-[440px] bg-[#071a33] border-2 border-[#e53935] rounded-2xl p-4 space-y-3 shadow-2xl">
+      <div class="flex items-center justify-between">
+        <div class="flex items-center gap-2">
+          <span class="text-2xl">🚨</span>
+          <h2 id="sos-modal-title" class="text-lg font-extrabold text-white">EMERGENCY SOS — WHAT DO YOU NEED?</h2>
+        </div>
+        <button onclick="closeSosModal()" class="w-11 h-11 rounded-xl bg-[#143566] text-white font-bold text-lg">✕</button>
+      </div>
+      <p id="sos-modal-sub" class="text-xs text-slate-300">Tap 1 option to send instant GPS alert to nearest Rajampet team:</p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button onclick="submitQuickSos('Food')" class="btn-56 bg-[#ff8f1f] text-[#071a33] flex-col py-3 text-base">
+          <span class="text-2xl">🍚</span>
+          <span id="sos-opt-food">Food</span>
+        </button>
+        <button onclick="submitQuickSos('Water')" class="btn-56 bg-sky-400 text-[#071a33] flex-col py-3 text-base">
+          <span class="text-2xl">💧</span>
+          <span id="sos-opt-water">Water</span>
+        </button>
+        <button onclick="submitQuickSos('Medicine')" class="btn-56 bg-emerald-400 text-[#071a33] flex-col py-3 text-base">
+          <span class="text-2xl">💊</span>
+          <span id="sos-opt-med">Medicine</span>
+        </button>
+        <button onclick="submitQuickSos('Rescue')" class="btn-56 bg-[#e53935] text-white flex-col py-3 text-base">
+          <span class="text-2xl">🚤</span>
+          <span id="sos-opt-rescue">Rescue</span>
+        </button>
+      </div>
+      <button onclick="call112()" class="btn-56 w-full bg-white text-[#b71c1c] text-base">
+        📞 <span id="sos-call-112">Call 112 Emergency Helpline</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Full-Screen Evacuate Now Critical Warning -->
+  <div id="evacuate-modal" class="hidden fixed inset-0 z-[60] bg-[#7f1d1d] text-white flex flex-col justify-between p-5 overflow-y-auto">
+    <div class="max-w-[440px] mx-auto w-full space-y-4 pt-4">
+      <div class="flex items-center justify-between">
+        <span class="px-3 py-1 rounded-full bg-white text-[#b71c1c] text-xs font-extrabold uppercase tracking-wider animate-pulse" id="evac-badge">
+          ⚠️ LEVEL 4 EVACUATION ORDER
+        </span>
+        <button onclick="readAlertAloud(state.evacuateText[state.lang])" class="px-3 py-2 rounded-xl bg-black/30 border border-white/40 text-sm font-bold min-h-[44px]">
+          🔊 <span id="evac-listen">Listen</span>
+        </button>
+      </div>
+      <div class="text-center py-4">
+        <div class="text-6xl mb-3 animate-bounce">🌊🚨</div>
+        <h1 id="evac-title" class="text-3xl font-black tracking-tight uppercase">EVACUATE NOW!</h1>
+        <p id="evac-desc" class="mt-3 text-base font-semibold text-red-100 leading-relaxed">
+          Cheyyeru River overflow warning near Nandalur Bridge &amp; low-lying wards. Move immediately to ZP High School Relief Camp or higher ground!
+        </p>
+      </div>
+      <div class="bg-black/30 border border-white/25 rounded-2xl p-4 space-y-2 text-sm">
+        <div class="font-bold text-amber-300" id="evac-camp-info">🏫 Nearest Safe Camp: ZP High School, Rajampet (1.8 km • 80 beds free)</div>
+        <div class="text-red-100" id="evac-route-info">🛣️ Safe Exit: Via Kadapa–Tirupati NH-716 Flyover (Avoid Nandalur Bridge)</div>
+      </div>
+    </div>
+    <div class="max-w-[440px] mx-auto w-full space-y-2.5 pb-4 pt-4">
+      <button onclick="dismissEvacuateAndGo('map')" class="btn-56 w-full bg-[#ff8f1f] text-[#071a33] text-base">
+        🗺️ <span id="evac-btn-map">Show Relief Camp on Map</span>
+      </button>
+      <button onclick="markUserSafeFromModal()" class="btn-56 w-full bg-emerald-500 text-[#041021] text-base">
+        ✅ <span id="evac-btn-safe">I Am Safe</span>
+      </button>
+      <button onclick="call112()" class="btn-56 w-full bg-white text-[#b71c1c] text-base">
+        📞 <span id="evac-btn-112">Call 112 Rescue</span>
+      </button>
+      <button onclick="closeEvacuateModal()" class="btn-56 w-full bg-black/40 border border-white/40 text-white text-sm">
+        <span id="evac-btn-dismiss">Acknowledge &amp; Return</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed top-28 left-1/2 -translate-x-1/2 z-[70] w-[92%] max-w-[430px] space-y-2 pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // RAKSHA - EMERGENCY SUPPLY SWARM (Rajampet, Annamayya District, AP)
+    // =========================================================================
+
+    const I18N = {
+      en: {
+        hdrTitle: "RAKSHA • రక్ష",
+        hdrSub: "Annamayya Dist • Rajampet",
+        langBtn: "తెలుగు",
+        online: "📶 Online",
+        offline: "📴 Offline",
+        bannerStatus: "RED ALERT: CHEYYERU RIVER +0.4m ABOVE DANGER",
+        bannerSub: "Nandalur Bridge & Pulivendla Rd flooded",
+        offlineBanner: "You are offline. Requests are queued and will auto-send when connected.",
+        queuedSuffix: "queued",
+        footer: "Simulated demo data for Rajampet, Annamayya District • For real emergencies call 112 immediately.",
+        navPills: {
+          home: "🏠 Home",
+          help: "🆘 Need Help",
+          map: "🗺️ Map",
+          route: "🛣️ Safe Route",
+          swarm: "🤖 AI Swarm",
+          chat: "💬 Raksha AI",
+          dashboard: "📊 Dashboard",
+          alerts: "🚨 Alerts"
+        },
+        bottomTabs: {
+          home: "Home",
+          help: "Help",
+          map: "Map",
+          chat: "Raksha AI",
+          dashboard: "Control"
+        },
+        sosModalTitle: "EMERGENCY SOS — WHAT DO YOU NEED?",
+        sosModalSub: "Tap 1 option to send instant GPS alert to nearest Rajampet team:",
+        sosFood: "Food",
+        sosWater: "Water",
+        sosMed: "Medicine",
+        sosRescue: "Rescue",
+        sosCall112: "Call 112 Emergency Helpline",
+        evacBadge: "⚠️ LEVEL 4 EVACUATION ORDER",
+        evacListen: "Listen",
+        evacTitle: "EVACUATE NOW!",
+        evacDesc: "Cheyyeru River overflow warning near Nandalur Bridge & low-lying wards. Move immediately to ZP High School Relief Camp or higher ground!",
+        evacCampInfo: "🏫 Nearest Safe Camp: ZP High School, Rajampet (1.8 km • 80 beds free)",
+        evacRouteInfo: "🛣️ Safe Exit: Via Kadapa–Tirupati NH-716 Flyover (Avoid Nandalur Bridge)",
+        evacBtnMap: "Show Relief Camp on Map",
+        evacBtnSafe: "I Am Safe",
+        evacBtn112: "Call 112 Rescue",
+        evacBtnDismiss: "Acknowledge & Return",
+
+        // Home
+        sosButtonMain: "TAP FOR EMERGENCY SOS",
+        sosButtonSub: "Food • Water • Medicine • Boat Rescue",
+        searchPlaceholder: "Search food, medicine, camp, or road...",
+        voiceTip: "Voice Search (EN / TE)",
+        liveWeatherTitle: "Rajampet Live Weather & River Gauge",
+        rainRate: "Rainfall",
+        windSpeed: "Wind",
+        tempLabel: "Temp",
+        riverLevel: "Cheyyeru River Level",
+        dangerMark: "Danger: 6.0m",
+        forecast3Day: "3-Day Forecast",
+        quickActionsTitle: "Quick Relief Actions",
+        liveAlertsTitle: "Live District Alerts",
+        viewAllAlerts: "All Alerts",
+        readAloud: "Read Aloud",
+        iAmSafeQuick: "I Am Safe Check-in",
+
+        // Need Help
+        helpTitle: "Request Emergency Supplies",
+        catalogTitle: "Available Relief Stock (Tap to Select)",
+        searchSupplies: "Search rice, baby food, ORS, medicine...",
+        inStock: "In Stock",
+        formTitle: "Request Help Form (Max 3 Taps)",
+        yourName: "Full Name",
+        phoneNumber: "10-Digit Phone Number",
+        villageArea: "Village / Ward",
+        gpsBtn: "Auto-Fill GPS Location",
+        peopleCount: "Number of People",
+        urgencyLabel: "Urgency Level",
+        specialNeeds: "Vulnerable / Special Needs",
+        submitHelp: "Send Emergency Request",
+        triageExplain: "AI Triage Score (0–100) ranks requests by urgency, vulnerability & wait time.",
+        duplicateNotice: "Duplicate Cluster Detected! Merged with existing active delivery in",
+        trackerTitle: "Live Request Tracker & Triage Queue",
+        timelineSteps: ["Received", "Stock reserved", "Truck assigned", "On the way", "Delivered"],
+        advanceStep: "Simulate Next Step",
+        safeBtn: "I Am Safe Check-in",
+        safeSub: "Let family & control room know you are safe",
+        missingTitle: "Report a Missing Person",
+        missingBtn: "Submit Missing Report",
+        missingListTitle: "Reported Missing Persons",
+        triageScore: "Triage",
+        mergedBadge: "Merged Cluster",
+        queuedBadge: "Queued (Offline)",
+
+        // Map
+        mapTitle: "Rajampet Relief Map & Live Trucks",
+        filterAll: "All",
+        filterFood: "Food",
+        filterMedicine: "Medicine",
+        filterWater: "Water",
+        filterCamps: "Camps",
+        nearestSort: "Sort Nearest to Me",
+        heatmapToggle: "Flood-Risk Layer",
+        liveTrucksLabel: "Live Trucks Moving",
+        distanceAway: "km away",
+        statusOpen: "Open 24x7",
+        statusLimited: "Limited Access",
+        bedsLabel: "Beds",
+        requestFromHere: "Request From Here",
+        navigateSafe: "Safe Route Here",
+
+        // Route
+        routeTitle: "Safe Route Finder (AI Pathing)",
+        fromLabel: "From (Supply Hub)",
+        toLabel: "To (Affected Village)",
+        greenSafe: "Safe Route (Passable)",
+        redDanger: "Danger Route (Flooded/Blocked)",
+        estTime: "Est. Time",
+        distance: "Distance",
+        waterDepth: "Max Water Depth",
+        blockedReason: "Blocked Road Reason",
+        whyRouteTitle: "Route Agent: Why this route?",
+        simClosureBtn: "Simulate Road Closure",
+        resetRoadsBtn: "Reset Roads",
+
+        // AI Swarm
+        swarmTitle: "AI Relief Swarm (4 Autonomous Agents)",
+        swarmSub: "Agents collaborate in real time to predict floods, reserve stock, pick safe routes & dispatch trucks.",
+        runSwarmBtn: "Run New Swarm Cycle",
+        confidence: "Confidence",
+        needsApproval: "Needs Human Approval",
+        approveBtn: "Approve",
+        rejectBtn: "Reject",
+        approvedTag: "Approved by Official",
+        rejectedTag: "Rejected",
+        swarmLogTitle: "Inter-Agent Decision Log",
+
+        // Chat
+        chatTitle: "Raksha AI Assistant",
+        chatSub: "Ask in English, Telugu (తెలుగు), or Romanised Telugu",
+        chatPlaceholder: "Type or speak: 'Naku medicine kavali'...",
+        sendBtn: "Send",
+        chatChips: ["Naku medicine kavali", "Food packet kavali", "నాకు నీళ్ళు కావాలి", "Snake bite first aid", "Electric shock help", "Waterborne disease"],
+
+        // Dashboard
+        dashTitle: "Control Room & Volunteer Hub",
+        roles: { volunteer: "Volunteer", ngo: "NGO", official: "Official" },
+        kpiTotal: "Total Requests",
+        kpiDelivered: "Delivered",
+        kpiPending: "Pending",
+        kpiTrucks: "Active Trucks",
+        exportCsv: "Export CSV Report",
+        chartsTitle: "Live Demand Analytics",
+        chartHour: "Requests / Hour",
+        chartType: "By Supply Type",
+        chartVillage: "By Village",
+        volTasksTitle: "Priority Dispatch Tasks (Sorted by AI Triage)",
+        acceptTask: "Accept Task",
+        seeSafeRoute: "Safe Route",
+        markDelivered: "Mark Delivered",
+        checklistTitle: "Drop-off Verification Checklist",
+        ngoTitle: "NGO Camp & Stock Coordination",
+        lowStockTitle: "Low-Stock Alerts",
+        restockBtn: "Dispatch Restock",
+        fleetTitle: "Truck Capacity & Multi-Stop Plan",
+        approvalsTitle: "High-Risk Approvals Queue",
+        auditTitle: "Activity Audit Log",
+
+        // Alerts
+        alertsTitle: "Live Emergency Alerts & Warnings",
+        simAlertBtn: "Trigger Live Alert Toast",
+        previewEvacBtn: "Preview Evacuate Full-Screen",
+      },
+      te: {
+        hdrTitle: "రక్ష • RAKSHA",
+        hdrSub: "అన్నమయ్య జిల్లా • రాజంపేట",
+        langBtn: "English",
+        online: "📶 ఆన్‌లైన్",
+        offline: "📴 ఆఫ్‌లైన్",
+        bannerStatus: "రెడ్ అలర్ట్: చెయ్యేరు నది ప్రమాద స్థాయికి +0.4మీ పైన",
+        bannerSub: "నందలూరు వంతెన & పులివెందల రోడ్డు మునిగాయి",
+        offlineBanner: "మీరు ఆఫ్‌లైన్‌లో ఉన్నారు. అభ్యర్థనలు సేవ్ చేయబడ్డాయి, నెట్‌వర్క్ రాగానే పంపబడతాయి.",
+        queuedSuffix: "వేచి ఉన్నాయి",
+        footer: "రాజంపేట, అన్నమయ్య జిల్లా డెమో డేటా • నిజమైన అత్యవసర పరిస్థితుల్లో వెంటనే 112 కు కాల్ చేయండి.",
+        navPills: {
+          home: "🏠 హోమ్",
+          help: "🆘 సహాయం",
+          map: "🗺️ మ్యాప్",
+          route: "🛣️ సురక్షిత దారి",
+          swarm: "🤖 AI బృందం",
+          chat: "💬 రక్ష AI",
+          dashboard: "📊 కంట్రోల్",
+          alerts: "🚨 హెచ్చరికలు"
+        },
+        bottomTabs: {
+          home: "హోమ్",
+          help: "సహాయం",
+          map: "మ్యాప్",
+          chat: "రక్ష AI",
+          dashboard: "కంట్రోల్"
+        },
+        sosModalTitle: "అత్యవసర SOS — మీకు ఏమి కావాలి?",
+        sosModalSub: "రాజంపేట బృందానికి వెంటనే GPS సమాచారం పంపడానికి 1 నొక్కండి:",
+        sosFood: "ఆహారం",
+        sosWater: "తాగునీరు",
+        sosMed: "మందులు",
+        sosRescue: "రక్షణ పడవ",
+        sosCall112: "112 అత్యవసర నంబర్‌కు కాల్ చేయండి",
+        evacBadge: "⚠️ లెవెల్ 4 ఖాళీ చేసే హెచ్చరిక",
+        evacListen: "వినండి",
+        evacTitle: "వెంటనే సురక్షిత ప్రాంతానికి వెళ్ళండి!",
+        evacDesc: "నందలూరు వంతెన & లోతట్టు ప్రాంతాల్లో చెయ్యేరు నది పొంగుతోంది. వెంటనే ZP హైస్కూల్ పునరావాస శిబిరానికి వెళ్ళండి!",
+        evacCampInfo: "🏫 దగ్గరి శిబిరం: ZP హైస్కూల్, రాజంపేట (1.8 కి.మీ • 80 పడకలు ఖాళీ)",
+        evacRouteInfo: "🛣️ సురక్షిత దారి: కడప–తిరుపతి NH-716 ఫ్లైఓవర్ మీదుగా (నందలూరు వంతెన వద్దు)",
+        evacBtnMap: "మ్యాప్‌లో శిబిరం చూడండి",
+        evacBtnSafe: "నేను సురక్షితంగా ఉన్నాను",
+        evacBtn112: "112 రక్షణకు కాల్ చేయండి",
+        evacBtnDismiss: "సరే, వెనుకకు వెళ్ళు",
+
+        // Home
+        sosButtonMain: "అత్యవసర SOS నొక్కండి",
+        sosButtonSub: "ఆహారం • నీరు • మందులు • రక్షణ",
+        searchPlaceholder: "ఆహారం, మందులు, శిబిరం వెతకండి...",
+        voiceTip: "మాట్లాడి వెతకండి (తెలుగు / EN)",
+        liveWeatherTitle: "రాజంపేట వాతావరణం & నది మట్టం",
+        rainRate: "వర్షపాతం",
+        windSpeed: "గాలి వేగం",
+        tempLabel: "ఉష్ణోగ్రత",
+        riverLevel: "చెయ్యేరు నది నీటి మట్టం",
+        dangerMark: "ప్రమాదం: 6.0మీ",
+        forecast3Day: "3-రోజుల వాతావరణ సూచన",
+        quickActionsTitle: "త్వరిత సహాయ సేవలు",
+        liveAlertsTitle: "తాజా జిల్లా హెచ్చరికలు",
+        viewAllAlerts: "అన్ని హెచ్చరికలు",
+        readAloud: "వినండి",
+        iAmSafeQuick: "నేను సురక్షితంగా ఉన్నాను",
+
+        // Need Help
+        helpTitle: "అత్యవసర వస్తువుల అభ్యర్థన",
+        catalogTitle: "అందుబాటులో ఉన్న సహాయ సామగ్రి",
+        searchSupplies: "బియ్యం, పాలు, ORS, మందులు వెతకండి...",
+        inStock: "నిల్వ",
+        formTitle: "సహాయ అభ్యర్థన ఫారం (3 ట్యాప్‌లు)",
+        yourName: "పూర్తి పేరు",
+        phoneNumber: "10-అంకెల ఫోన్ నంబర్",
+        villageArea: "గ్రామం / వార్డు",
+        gpsBtn: "GPS లొకేషన్ తీసుకోండి",
+        peopleCount: "ఎంతమంది ఉన్నారు",
+        urgencyLabel: "అత్యవసర స్థాయి",
+        specialNeeds: "ప్రత్యేక అవసరాలు",
+        submitHelp: "సహాయం పంపండి",
+        triageExplain: "AI ట్రయాజ్ స్కోర్ (0–100): అత్యవసర స్థితి, వృద్ధులు/పిల్లలు మరియు వేచి ఉన్న సమయాన్ని బట్టి ర్యాంక్ ఇస్తుంది.",
+        duplicateNotice: "ఒకే ప్రాంతం అభ్యర్థన గుర్తించబడింది! ఒకే డెలివరీలో కలపబడింది:",
+        trackerTitle: "లైవ్ డెలివరీ ట్రాకర్ & క్యూ",
+        timelineSteps: ["అందింది", "సరుకు సిద్ధం", "ట్రక్ కేటాయింపు", "దారిలో ఉంది", "అందజేయబడింది"],
+        advanceStep: "తదుపరి దశ చూపించు",
+        safeBtn: "నేను సురక్షితంగా ఉన్నాను",
+        safeSub: "మీరు క్షేమంగా ఉన్నారని కుటుంబం & అధికారులకు తెలియజేయండి",
+        missingTitle: "తప్పిపోయిన వారి వివరాలు",
+        missingBtn: "ఫిర్యాదు నమోదు చేయండి",
+        missingListTitle: "తప్పిపోయిన వారి జాబితా",
+        triageScore: "స్కోర్",
+        mergedBadge: "కలిపిన డెలివరీ",
+        queuedBadge: "ఆఫ్‌లైన్ క్యూ",
+
+        // Map
+        mapTitle: "రాజంపేట రిలీఫ్ మ్యాప్ & లైవ్ ట్రక్కులు",
+        filterAll: "అన్నీ",
+        filterFood: "ఆహారం",
+        filterMedicine: "మందులు",
+        filterWater: "నీరు",
+        filterCamps: "శిబిరాలు",
+        nearestSort: "దగ్గర ఉన్నవి ముందుగా",
+        heatmapToggle: "వరద ముప్పు పొర",
+        liveTrucksLabel: "నడుస్తున్న ట్రక్కులు",
+        distanceAway: "కి.మీ దూరం",
+        statusOpen: "24x7 తెరిచి ఉంది",
+        statusLimited: "పరిమిత ప్రవేశం",
+        bedsLabel: "పడకలు",
+        requestFromHere: "ఇక్కడి నుండి కోరండి",
+        navigateSafe: "సురక్షిత దారి",
+
+        // Route
+        routeTitle: "సురక్షిత దారి (AI రూట్ ఫైండర్)",
+        fromLabel: "ఎక్కడి నుండి (గోడౌన్)",
+        toLabel: "ఎక్కడికి (గ్రామం)",
+        greenSafe: "సురక్షిత మార్గం (వెళ్ళవచ్చు)",
+        redDanger: "ప్రమాద మార్గం (నీట మునిగింది)",
+        estTime: "సమయం",
+        distance: "దూరం",
+        waterDepth: "నీటి లోతు",
+        blockedReason: "దారి మూసివేత కారణం",
+        whyRouteTitle: "రూట్ ఏజెంట్: ఈ దారి ఎందుకు?",
+        simClosureBtn: "కొత్త రోడ్డు మూసివేత పరీక్ష",
+        resetRoadsBtn: "రోడ్లు రీసెట్",
+
+        // AI Swarm
+        swarmTitle: "AI సహాయ బృందం (4 స్వయంచాలక ఏజెంట్లు)",
+        swarmSub: "వరదలు అంచనా వేయడానికి, సరుకు సిద్ధం చేయడానికి, సురక్షిత దారి చూపడానికి ఏజెంట్లు కలిసి పనిచేస్తాయి.",
+        runSwarmBtn: "కొత్త AI సైకిల్ నడపండి",
+        confidence: "నమ్మకం",
+        needsApproval: "మానవ అనుమతి అవసరం",
+        approveBtn: "అనుమతించు",
+        rejectBtn: "తిరస్కరించు",
+        approvedTag: "అధికారి అనుమతించారు",
+        rejectedTag: "తిరస్కరించబడింది",
+        swarmLogTitle: "ఏజెంట్ల నిర్ణయాల లాగ్",
+
+        // Chat
+        chatTitle: "రక్ష AI సహాయకుడు",
+        chatSub: "తెలుగు, ఇంగ్లీష్ లేదా 'Naku medicine kavali' అని అడగండి",
+        chatPlaceholder: "టైప్ చేయండి లేదా మైక్ నొక్కండి...",
+        sendBtn: "పంపు",
+        chatChips: ["Naku medicine kavali", "Food packet kavali", "నాకు నీళ్ళు కావాలి", "పాము కాటు ప్రథమ చికిత్స", "కరెంట్ షాక్ సహాయం", "కలుషిత నీరు జాగ్రత్తలు"],
+
+        // Dashboard
+        dashTitle: "కంట్రోల్ రూమ్ & వాలంటీర్ డ్యాష్‌బోర్డ్",
+        roles: { volunteer: "వాలంటీర్", ngo: "NGO సంస్థ", official: "ప్రభుత్వ అధికారి" },
+        kpiTotal: "మొత్తం అభ్యర్థనలు",
+        kpiDelivered: "అందజేసినవి",
+        kpiPending: "వేచి ఉన్నవి",
+        kpiTrucks: "ట్రక్కులు",
+        exportCsv: "CSV రిపోర్ట్ డౌన్‌లోడ్",
+        chartsTitle: "లైవ్ విశ్లేషణ చార్ట్‌లు",
+        chartHour: "గంటకు అభ్యర్థనలు",
+        chartType: "వస్తువుల వారీగా",
+        chartVillage: "గ్రామాల వారీగా",
+        volTasksTitle: "ప్రాధాన్యత డెలివరీ పనులు (AI ట్రయాజ్)",
+        acceptTask: "పని స్వీకరించు",
+        seeSafeRoute: "సురక్షిత దారి",
+        markDelivered: "డెలివరీ పూర్తయింది",
+        checklistTitle: "డెలివరీ తనిఖీ జాబితా",
+        ngoTitle: "NGO శిబిరం & సరుకు సమన్వయం",
+        lowStockTitle: "తక్కువ నిల్వ హెచ్చరికలు",
+        restockBtn: "గోడౌన్ నుండి పంపు",
+        fleetTitle: "ట్రక్ సామర్థ్యం & మల్టీ-స్టాప్ ప్లాన్",
+        approvalsTitle: "అధికారి అనుమతుల క్యూ",
+        auditTitle: "కార్యకలాపాల ఆడిట్ లాగ్",
+
+        // Alerts
+        alertsTitle: "లైవ్ అత్యవసర హెచ్చరికలు",
+        simAlertBtn: "కొత్త హెచ్చరిక పరీక్ష",
+        previewEvacBtn: "ఖాళీ చేసే పూర్తి స్క్రీన్ చూడు",
+      }
+    };
+
+    const WEATHER_FORECAST = [
+      { day: { en: "Today", te: "ఈరోజు" }, icon: "⛈️", rain: "112 mm", temp: "27°C", wind: "54 km/h", desc: { en: "Heavy Rain", te: "భారీ వర్షం" } },
+      { day: { en: "Tomorrow", te: "రేపు" }, icon: "🌧️", rain: "68 mm", temp: "28°C", wind: "36 km/h", desc: { en: "Moderate", te: "మోస్తరు వర్షం" } },
+      { day: { en: "Day 3", te: "ఎల్లుండి" }, icon: "⛅", rain: "14 mm", temp: "31°C", wind: "18 km/h", desc: { en: "Clearing", te: "తగ్గుముఖం" } }
+    ];
+
+    const SUPPLY_CATALOG = [
+      {
+        id: "Food",
+        emoji: "🍚",
+        bg: "from-amber-500/20 to-orange-600/20 border-amber-400/50",
+        name: { en: "Food Packets (Rice/Dal)", te: "ఆహార ప్యాకెట్లు (బియ్యం/పప్పు)" },
+        use: { en: "Ready meals + 5kg dry ration", te: "వండిన ఆహారం + 5 కిలోల రేషన్" },
+        stock: 840,
+        unit: { en: "kits", te: "కిట్లు" },
+        hub: "FCI Godown Rajampet"
+      },
+      {
+        id: "Water",
+        emoji: "💧",
+        bg: "from-sky-500/20 to-blue-600/20 border-sky-400/50",
+        name: { en: "Drinking Water + ORS", te: "తాగునీరు + ORS ప్యాకెట్లు" },
+        use: { en: "20L purified cans & hydration", te: "20 లీటర్ల శుద్ధమైన నీటి క్యాన్లు" },
+        stock: 620,
+        unit: { en: "cans", te: "క్యాన్లు" },
+        hub: "FCI Godown Rajampet"
+      },
+      {
+        id: "BabyFood",
+        emoji: "🍼",
+        bg: "from-pink-500/20 to-rose-600/20 border-pink-400/50",
+        name: { en: "Baby Food & Milk", te: "పిల్లల ఆహారం & పాల పొడి" },
+        use: { en: "Infant formula & cereal packs", te: "శిశువుల పాల పొడి & సెరెలాక్" },
+        stock: 74,
+        unit: { en: "packs", te: "ప్యాకెట్లు" },
+        hub: "Area Hospital Rajampet"
+      },
+      {
+        id: "Medicine",
+        emoji: "💊",
+        bg: "from-emerald-500/20 to-teal-600/20 border-emerald-400/50",
+        name: { en: "Emergency Medicines", te: "అత్యవసర మందులు" },
+        use: { en: "Fever, ORS, wound kit & anti-venom", te: "జ్వరం, డయేరియా, గాయాల మందులు" },
+        stock: 195,
+        unit: { en: "kits", te: "కిట్లు" },
+        hub: "Area Hospital Rajampet"
+      }
+    ];
+
+    const VILLAGES = [
+      { id: "Nandalur", en: "Nandalur", te: "నందలూరు", gps: "14.2742° N, 79.1156° E", x: 105, y: 72 },
+      { id: "Penagalur", en: "Penagalur", te: "పెనగలూరు", gps: "14.3125° N, 79.2310° E", x: 295, y: 66 },
+      { id: "Sambepalle", en: "Sambepalle", te: "సంబేపల్లె", gps: "14.1280° N, 78.9850° E", x: 58, y: 215 },
+      { id: "Pulivendla Road", en: "Pulivendla Road", te: "పులివెందల రోడ్డు", gps: "14.1995° N, 79.1320° E", x: 112, y: 175 },
+      { id: "Rajampet Town", en: "Rajampet Town", te: "రాజంపేట టౌన్", gps: "14.1950° N, 79.1580° E", x: 185, y: 148 }
+    ];
+
+    const MAP_PINS = [
+      {
+        id: "fci",
+        type: "food",
+        category: "Godown",
+        x: 162, y: 165,
+        name: { en: "FCI Godown, Rajampet", te: "FCI గోడౌన్, రాజంపేట" },
+        distance: 1.2,
+        status: "Open 24x7",
+        stock: { en: "Food: 840 kits • Water: 620 cans", te: "ఆహారం: 840 కిట్లు • నీరు: 620 క్యాన్లు" },
+        capacity: null,
+        itemMatch: "Food"
+      },
+      {
+        id: "hospital",
+        type: "medicine",
+        category: "Medical",
+        x: 205, y: 132,
+        name: { en: "Area Hospital, Rajampet", te: "ఏరియా ఆసుపత్రి, రాజంపేట" },
+        distance: 0.9,
+        status: "Open 24x7",
+        stock: { en: "Med Kits: 195 • Baby Food: 74 • Anti-venom: 18", te: "మందులు: 195 • పిల్లల ఆహారం: 74 • యాంటీ-వెనం: 18" },
+        capacity: { used: 42, total: 60 },
+        itemMatch: "Medicine"
+      },
+      {
+        id: "jan_aushadhi",
+        type: "medicine",
+        category: "Medical Shop",
+        x: 192, y: 174,
+        name: { en: "Jan Aushadhi Medical, Bazaar", te: "జన ఔషధి మెడికల్ షాప్, బజార్" },
+        distance: 1.5,
+        status: "Open 24x7",
+        stock: { en: "ORS: 420 • Antibiotics: 130 • First-Aid: 85", te: "ORS: 420 • యాంటీబయాటిక్స్: 130 • ప్రథమ చికిత్స: 85" },
+        capacity: null,
+        itemMatch: "Medicine"
+      },
+      {
+        id: "water_point",
+        type: "water",
+        category: "Water Hub",
+        x: 238, y: 186,
+        name: { en: "Mandal Water Tank & Stock", te: "మండల వాటర్ ట్యాంక్ & స్టాక్" },
+        distance: 2.1,
+        status: "Open 24x7",
+        stock: { en: "Water Cans: 510 • Chlorine Tabs: 2,000", te: "నీటి క్యాన్లు: 510 • క్లోరిన్ మాత్రలు: 2,000" },
+        capacity: null,
+        itemMatch: "Water"
+      },
+      {
+        id: "camp_zp",
+        type: "camp",
+        category: "Relief Camp",
+        x: 222, y: 105,
+        name: { en: "ZP High School Relief Camp", te: "ZP హైస్కూల్ పునరావాస శిబిరం" },
+        distance: 1.8,
+        status: "Open 24x7",
+        stock: { en: "Hot Meals + Blankets + Doctor", te: "వేడి భోజనం + దుప్పట్లు + డాక్టర్" },
+        capacity: { used: 120, total: 200 },
+        itemMatch: "Food"
+      },
+      {
+        id: "camp_nandalur",
+        type: "camp",
+        category: "Relief Camp",
+        x: 92, y: 92,
+        name: { en: "Nandalur Junior College Camp", te: "నందలూరు జూనియర్ కాలేజ్ శిబిరం" },
+        distance: 6.4,
+        status: "Limited Access",
+        stock: { en: "Food: 140 • Water: 90 • Baby Food: 12", te: "ఆహారం: 140 • నీరు: 90 • పిల్లల ఆహారం: 12" },
+        capacity: { used: 165, total: 180 },
+        itemMatch: "Water"
+      },
+      {
+        id: "camp_penagalur",
+        type: "camp",
+        category: "Relief Camp",
+        x: 286, y: 84,
+        name: { en: "Penagalur Community Hall Camp", te: "పెనగలూరు కమ్యూనిటీ హాల్ శిబిరం" },
+        distance: 9.2,
+        status: "Open 24x7",
+        stock: { en: "Water: 110 • Med Kits: 28", te: "నీరు: 110 • మందుల కిట్లు: 28" },
+        capacity: { used: 45, total: 150 },
+        itemMatch: "Food"
+      }
+    ];
+
+    const ROUTE_DATA = {
+      "FCI Godown->Nandalur": {
+        safePath: "M 162 165 L 222 105 L 188 55 L 105 72",
+        dangerPath: "M 162 165 L 122 122 L 105 72",
+        altPath: "M 162 165 L 245 145 L 265 42 L 105 72",
+        safeTime: "24 min", safeDist: "11.4 km", safeDepth: "0.12 m",
+        dangerTime: "12 min", dangerDist: "6.8 km", dangerDepth: "1.45 m",
+        altTime: "31 min", altDist: "14.8 km", altDepth: "0.08 m",
+        blockedReason: {
+          en: "Nandalur Low-Level Causeway submerged (1.45m Cheyyeru overflow)",
+          te: "నందలూరు లో-లెవల్ కాజ్‌వే మునిగింది (1.45మీ చెయ్యేరు వరద)"
+        },
+        why: {
+          en: "Route Agent selected NH-716 Flyover + Upper Railway Overbridge. Avoids Cheyyeru river spill at Nandalur Causeway; keeps 0.35m clearance for 6-ton relief truck.",
+          te: "రూట్ ఏజెంట్ NH-716 ఫ్లైఓవర్ + రైల్వే ఓవర్‌బ్రిడ్జ్ దారిని ఎంచుకుంది. నందలూరు కాజ్‌వే వద్ద 1.45మీ వరదను తప్పించి సురక్షితంగా ట్రక్ వెళ్తుంది."
+        },
+        altWhy: {
+          en: "AUTO-REROUTED: Kadapa Approach closed due to fallen pole. Route Agent shifted to Eastern Bypass Ring (+7 min, 0.08m dry tarmac).",
+          te: "ఆటో-రీరూట్: కడప దారి మూసివేత వల్ల రూట్ ఏజెంట్ తూర్పు బైపాస్ రింగ్ దారికి మార్చింది (+7 నిమిషాలు, పొడి రోడ్డు)."
+        }
+      },
+      "FCI Godown->Penagalur": {
+        safePath: "M 162 165 L 222 105 L 295 66",
+        dangerPath: "M 162 165 L 245 125 L 295 66",
+        altPath: "M 162 165 L 238 186 L 315 135 L 295 66",
+        safeTime: "28 min", safeDist: "13.2 km", safeDepth: "0.18 m",
+        dangerTime: "19 min", dangerDist: "9.4 km", dangerDepth: "1.10 m",
+        altTime: "34 min", altDist: "16.1 km", altDepth: "0.10 m",
+        blockedReason: {
+          en: "Penagalur Eastern Culvert washed out & Cheyyeru backwater at 1.1m",
+          te: "పెనగలూరు తూర్పు కల్వర్ట్ కొట్టుకుపోయింది (1.1మీ నీరు)"
+        },
+        why: {
+          en: "Route Agent routed via ZP High School Ridge Road above flood contour 158m. Penagalur culvert has structural scour.",
+          te: "రూట్ ఏజెంట్ ZP హైస్కూల్ ఎత్తైన రోడ్డును ఎంచుకుంది. పెనగలూరు కల్వర్ట్ వద్ద రోడ్డు కోతకు గురైంది."
+        },
+        altWhy: {
+          en: "AUTO-REROUTED: Ridge Road tree-fall reported by Volunteer V-04. Switched to Mandal Water Tank Southern Arc (+6 min).",
+          te: "ఆటో-రీరూట్: రిడ్జ్ రోడ్డుపై చెట్టు కూలడంతో మండల వాటర్ ట్యాంక్ దక్షిణ దారికి మార్చబడింది (+6 నిమి)."
+        }
+      },
+      "FCI Godown->Sambepalle": {
+        safePath: "M 162 165 L 150 225 L 58 215",
+        dangerPath: "M 162 165 L 112 175 L 58 215",
+        altPath: "M 162 165 L 192 232 L 95 248 L 58 215",
+        safeTime: "32 min", safeDist: "15.6 km", safeDepth: "0.10 m",
+        dangerTime: "21 min", dangerDist: "11.2 km", dangerDepth: "0.95 m",
+        altTime: "39 min", altDist: "18.5 km", altDepth: "0.05 m",
+        blockedReason: {
+          en: "Pulivendla Road underpass flooded (0.95m) + live electric line down",
+          te: "పులివెందల రోడ్డు అండర్‌పాస్ మునిగింది (0.95మీ) + విద్యుత్ తీగ తెగింది"
+        },
+        why: {
+          en: "Route Agent bypassed Pulivendla Road electric hazard & underpass using Southern Grama Sachivalayam bypass.",
+          te: "రూట్ ఏజెంట్ పులివెందల రోడ్డు విద్యుత్ ప్రమాదం & నీటిని తప్పించి దక్షిణ గ్రామ సచివాలయం బైపాస్ ఎంచుకుంది."
+        },
+        altWhy: {
+          en: "AUTO-REROUTED: Mudslide near Railway Gate 4. Diverted via Outer Ring Road (+7 min, clear surface).",
+          te: "ఆటో-రీరూట్: రైల్వే గేట్ 4 వద్ద మట్టి జారడంతో ఔటర్ రింగ్ రోడ్డుకు మళ్ళించబడింది (+7 నిమి)."
+        }
+      },
+      "Area Hospital->Pulivendla Road": {
+        safePath: "M 205 132 L 185 148 L 150 212 L 112 175",
+        dangerPath: "M 205 132 L 145 150 L 112 175",
+        altPath: "M 205 132 L 238 186 L 160 225 L 112 175",
+        safeTime: "14 min", safeDist: "4.6 km", safeDepth: "0.15 m",
+        dangerTime: "7 min", dangerDist: "2.4 km", dangerDepth: "0.88 m",
+        altTime: "19 min", altDist: "6.2 km", altDepth: "0.05 m",
+        blockedReason: {
+          en: "Old Bus Stand – Pulivendla Junction knee-to-waist water (0.88m)",
+          te: "పాత బస్టాండ్ – పులివెందల జంక్షన్ వద్ద నడుము లోతు నీరు (0.88మీ)"
+        },
+        why: {
+          en: "Route Agent uses Bazaar Elevated Spine -> South Bypass for ambulance & medicine van safety.",
+          te: "అంబులెన్స్ & మందుల వ్యాన్ సురక్షితంగా వెళ్ళడానికి బజార్ ఎలివేటెడ్ రోడ్డును ఎంచుకుంది."
+        },
+        altWhy: {
+          en: "AUTO-REROUTED: Bazaar drainage overflow. Switched via Mandal Tank Road (+5 min).",
+          te: "ఆటో-రీరూట్: బజార్ డ్రైనేజీ పొంగడంతో మండల ట్యాంక్ రోడ్డుకు మార్చబడింది (+5 నిమి)."
+        }
+      }
+    };
+
+    // =========================================================================
+    // APPLICATION STATE
+    // =========================================================================
+    const state = {
+      lang: "en",
+      screen: "home",
+      simulatedOffline: false,
+      browserOffline: !navigator.onLine,
+      searchQuery: "",
+      supplySearch: "",
+      selectedSupplyId: "Food",
+      mapFilter: "all",
+      sortNearest: false,
+      showHeatmap: true,
+      selectedPinId: "camp_zp",
+      routeFrom: "FCI Godown",
+      routeTo: "Nandalur",
+      reroutedRoutes: {},
+      role: "volunteer", // volunteer | ngo | official
+      safeCheckIns: 142,
+      activeSwarmStep: 0,
+      checklistState: {
+        "REQ-104": [true, true, false, false],
+        "REQ-103": [true, false, false, false]
+      },
+      offlineQueue: [],
+      requests: [
+        {
+          id: "REQ-104",
+          name: "Lakshmi Narayana",
+          phone: "9848011223",
+          village: "Nandalur",
+          gps: "14.2742° N, 79.1156° E",
+          item: "BabyFood",
+          people: 6,
+          urgency: "Critical",
+          specialNeeds: ["Infant", "Elderly"],
+          minutesWaiting: 38,
+          triageScore: 96,
+          statusStep: 3, // On the way
+          truck: "T-01",
+          mergedCount: 2,
+          acceptedByVolunteer: true,
+          queued: false
+        },
+        {
+          id: "REQ-103",
+          name: "Padma Reddy",
+          phone: "9440123456",
+          village: "Penagalur",
+          gps: "14.3125° N, 79.2310° E",
+          item: "Medicine",
+          people: 4,
+          urgency: "High",
+          specialNeeds: ["Pregnant"],
+          minutesWaiting: 26,
+          triageScore: 88,
+          statusStep: 2, // Truck assigned
+          truck: "T-02",
+          mergedCount: 1,
+          acceptedByVolunteer: false,
+          queued: false
+        },
+        {
+          id: "REQ-102",
+          name: "Subba Rao",
+          phone: "9989045678",
+          village: "Pulivendla Road",
+          gps: "14.1995° N, 79.1320° E",
+          item: "Water",
+          people: 14,
+          urgency: "High",
+          specialNeeds: ["Elderly", "Disabled"],
+          minutesWaiting: 44,
+          triageScore: 91,
+          statusStep: 1, // Stock reserved
+          truck: "T-03",
+          mergedCount: 3,
+          acceptedByVolunteer: false,
+          queued: false
+        },
+        {
+          id: "REQ-101",
+          name: "Venkatesh K.",
+          phone: "9177001122",
+          village: "Sambepalle",
+          gps: "14.1280° N, 78.9850° E",
+          item: "Food",
+          people: 9,
+          urgency: "Medium",
+          specialNeeds: [],
+          minutesWaiting: 55,
+          triageScore: 68,
+          statusStep: 4, // Delivered
+          truck: "T-01",
+          mergedCount: 1,
+          acceptedByVolunteer: true,
+          queued: false
+        }
+      ],
+      missingPersons: [
+        {
+          id: "MP-12",
+          name: "Ramaiah (Age 68)",
+          area: "Nandalur Old Bridge",
+          desc: "White shirt, grey dhoti, last seen near bus shelter at 07:30 AM",
+          contact: "9848099881",
+          status: "Search Team Dispatched"
+        }
+      ],
+      trucks: [
+        { id: "T-01", route: "FCI Godown → Rajampet → Nandalur", loadPct: 86, capacityKg: 6000, x: 185, y: 112, targetX: 110, targetY: 75, dir: 1 },
+        { id: "T-02", route: "Area Hospital → ZP Camp → Penagalur", loadPct: 64, capacityKg: 3500, x: 235, y: 98, targetX: 288, targetY: 72, dir: 1 },
+        { id: "T-03", route: "FCI Godown → Pulivendla Rd → Sambepalle", loadPct: 92, capacityKg: 6000, x: 148, y: 192, targetX: 70, targetY: 215, dir: 1 }
+      ],
+      agents: [
+        {
+          id: "weather",
+          icon: "🌦️",
+          name: { en: "Weather Agent", te: "వాతావరణ ఏజెంట్" },
+          confidence: 94,
+          status: { en: "Cheyyeru inflow +18% in 2 hrs; peak surge at 14:00.", te: "2 గంటల్లో చెయ్యేరు వరద +18%; మధ్యాహ్నం 2 కు గరిష్టం." }
+        },
+        {
+          id: "supply",
+          icon: "📦",
+          name: { en: "Supply Agent", te: "సరుకు ఏజెంట్" },
+          confidence: 91,
+          status: { en: "Reserved 45 Food + 18 Baby Food kits at FCI & Area Hospital.", te: "FCI & ఆసుపత్రిలో 45 ఆహార + 18 పిల్లల ఆహార కిట్లు సిద్ధం." }
+        },
+        {
+          id: "route",
+          icon: "🛣️",
+          name: { en: "Route Agent", te: "దారి ఏజెంట్" },
+          confidence: 89,
+          status: { en: "Flagged Nandalur Causeway (1.45m); locked NH-716 Flyover.", te: "నందలూరు కాజ్‌వే (1.45మీ) నిలిపివేసి NH-716 దారి ఖరారు." }
+        },
+        {
+          id: "delivery",
+          icon: "🚚",
+          name: { en: "Delivery Agent", te: "డెలివరీ ఏజెంట్" },
+          confidence: 87,
+          status: { en: "Merged 3 Pulivendla Rd requests onto Truck T-03.", te: "పులివెందల రోడ్డు 3 అభ్యర్థనలను ట్రక్ T-03 లో కలిపింది." }
+        }
+      ],
+      approvals: [
+        {
+          id: "APR-01",
+          agent: "Route Agent",
+          risk: "HIGH RISK",
+          title: {
+            en: "Permit Truck T-02 crossing 0.45m water on Penagalur Link Road",
+            te: "పెనగలూరు లింక్ రోడ్డులో 0.45మీ నీటిలో ట్రక్ T-02 అనుమతి"
+          },
+          detail: {
+            en: "Saves 18 mins for pregnant-care medicine kit (REQ-103). River rising slowly.",
+            te: "గర్భిణీ మందుల కిట్ (REQ-103) కోసం 18 నిమిషాలు ఆదా అవుతుంది."
+          },
+          status: "pending" // pending | approved | rejected
+        },
+        {
+          id: "APR-02",
+          agent: "Supply Agent",
+          risk: "HIGH RISK",
+          title: {
+            en: "Release 40% strategic Baby Food reserve from Area Hospital",
+            te: "ఏరియా ఆసుపత్రి నుండి 40% అత్యవసర శిశు ఆహార నిల్వ విడుదల"
+          },
+          detail: {
+            en: "Nandalur camp stock at 12 packs; restock from Kadapa arrives in 4 hours.",
+            te: "నందలూరు శిబిరంలో 12 ప్యాకెట్లు మాత్రమే ఉన్నాయి; కడప నుండి 4 గంటల్లో వస్తుంది."
+          },
+          status: "pending"
+        }
+      ],
+      swarmLogs: [
+        { time: "10:34", from: "Weather Agent", to: "Route Agent", msg: { en: "Cheyyeru level hit 6.4m (+0.4m danger). Expect Nandalur Causeway closure for 6 hrs.", te: "చెయ్యేరు మట్టం 6.4మీ చేరింది. నందలూరు కాజ్‌వే 6 గంటలు మూసివేయాలి." } },
+        { time: "10:34", from: "Route Agent", to: "Delivery Agent", msg: { en: "Rerouting Truck T-01 via NH-716 Flyover (+12 min). Safe depth 0.12m.", te: "ట్రక్ T-01 ను NH-716 ఫ్లైఓవర్ మీదుగా మళ్ళించాము." } },
+        { time: "10:35", from: "Supply Agent", to: "Delivery Agent", msg: { en: "Reserved 6 Baby Food + 14 Water cans from Area Hospital & FCI Godown.", te: "ఏరియా ఆసుపత్రి & FCI గోడౌన్ నుండి సరుకు రిజర్వ్ చేయబడింది." } },
+        { time: "10:35", from: "Delivery Agent", to: "Official Queue", msg: { en: "Merged 3 requests in Pulivendla Road cluster; flagged Penagalur 0.45m crossing for human approval.", te: "పులివెందల రోడ్డులో 3 అభ్యర్థనలు కలిపాము; పెనగలూరు అనుమతి కోసం పంపాము." } }
+      ],
+      chatMessages: [
+        {
+          sender: "bot",
+          text: {
+            en: "Namaskaram! I am Raksha AI. Ask me in English, తెలుగు, or Romanised Telugu (e.g. 'Naku medicine kavali') for nearest relief stock or first-aid tips.",
+            te: "నమస్కారం! నేను రక్ష AI. మీకు దగ్గరలోని ఆహారం, మందులు, నీరు లేదా ప్రథమ చికిత్స కోసం తెలుగులో లేదా 'Naku medicine kavali' అని అడగండి."
+          },
+          actions: []
+        }
+      ],
+      alerts: [
+        {
+          id: "AL-4",
+          level: "critical",
+          time: "10:32 AM",
+          area: "Nandalur & Cheyyeru Bank",
+          title: { en: "EVACUATE LOW-LYING WARDS NEAR CHEYYERU", te: "చెయ్యేరు లోతట్టు ప్రాంతాలు వెంటనే ఖాళీ చేయండి" },
+          body: { en: "Cheyyeru River at 6.4m (Danger 6.0m). Move to ZP High School Relief Camp immediately.", te: "చెయ్యేరు నది 6.4మీ వద్ద ప్రవహిస్తోంది. వెంటనే ZP హైస్కూల్ శిబిరానికి వెళ్ళండి." }
+        },
+        {
+          id: "AL-3",
+          level: "high",
+          time: "10:18 AM",
+          area: "Pulivendla Road",
+          title: { en: "Power Outage & Fallen Electric Line", te: "విద్యుత్ అంతరాయం & తెగిన తీగలు" },
+          body: { en: "Do not walk through stagnant water near Old Bus Stand underpass. APSPDCL crew dispatched.", te: "పాత బస్టాండ్ అండర్‌పాస్ నీటిలో నడవకండి. విద్యుత్ సిబ్బంది వస్తున్నారు." }
+        },
+        {
+          id: "AL-2",
+          level: "moderate",
+          time: "09:50 AM",
+          area: "Penagalur",
+          title: { en: "Eastern Culvert Closed to Heavy Vehicles", te: "పెనగలూరు తూర్పు కల్వర్ట్ మూసివేత" },
+          body: { en: "Relief trucks diverted via ZP Ridge Road. Medical van T-02 en route.", te: "సహాయ ట్రక్కులు ZP రిడ్జ్ రోడ్డు మీదుగా మళ్ళించబడ్డాయి." }
+        },
+        {
+          id: "AL-1",
+          level: "info",
+          time: "09:15 AM",
+          area: "Rajampet Town",
+          title: { en: "Area Hospital & FCI Godown 24x7 Open", te: "ఏరియా ఆసుపత్రి & FCI గోడౌన్ 24x7 తెరిచి ఉన్నాయి" },
+          body: { en: "Anti-venom, ORS, baby formula and 840 food kits ready for dispatch.", te: "పాము కాటు మందు, ORS, పిల్లల ఆహారం మరియు 840 ఆహార కిట్లు సిద్ధంగా ఉన్నాయి." }
+        }
+      ],
+      auditLog: [
+        { time: "10:35", actor: "Delivery Agent", action: "Merged 3 Pulivendla Rd requests into Truck T-03" },
+        { time: "10:32", actor: "APSDMA Command", action: "Issued Red Alert: Cheyyeru River 6.4m" },
+        { time: "10:20", actor: "Volunteer V-02", action: "Delivered REQ-101 to Sambepalle (9 people)" }
+      ],
+      evacuateText: {
+        en: "Emergency Evacuation Order for Nandalur Bridge and Cheyyeru River low-lying wards. River is above danger mark. Move immediately to ZP High School Relief Camp or call 112.",
+        te: "నందలూరు వంతెన మరియు చెయ్యేరు నది లోతట్టు ప్రాంత ప్రజలకు అత్యవసర హెచ్చరిక. నది ప్రమాద స్థాయి దాటింది. వెంటనే ZP హైస్కూల్ పునరావాస శిబిరానికి వెళ్ళండి లేదా 112 కు కాల్ చేయండి."
+      }
+    };
+
+    // =========================================================================
+    // HELPERS: I18N, OFFLINE, TRIAGE, TOASTS, SPEECH
+    // =========================================================================
+    function t(key) {
+      return I18N[state.lang][key] ?? key;
+    }
+    function tx(obj) {
+      if (!obj) return "";
+      if (typeof obj === "string") return obj;
+      return obj[state.lang] || obj.en || "";
+    }
+    function isOffline() {
+      return state.simulatedOffline || state.browserOffline;
+    }
+
+    function showToast(msg, tone = "info") {
+      const container = document.getElementById("toast-container");
+      const colors = {
+        info: "bg-[#143566] border-sky-400 text-white",
+        success: "bg-emerald-900/95 border-emerald-400 text-emerald-50",
+        warn: "bg-amber-900/95 border-[#ff8f1f] text-amber-50",
+        danger: "bg-[#b71c1c] border-red-300 text-white"
+      };
+      const el = document.createElement("div");
+      el.className = `pointer-events-auto border-l-4 rounded-xl px-3.5 py-2.5 shadow-2xl text-xs font-bold flex items-center justify-between gap-2 ${colors[tone] || colors.info}`;
+      el.innerHTML = `<span>${escapeHtml(msg)}</span><button onclick="this.parentElement.remove()" class="text-white/80 font-extrabold px-1">✕</button>`;
+      container.appendChild(el);
+      setTimeout(() => { if (el.parentElement) el.remove(); }, 4500);
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function computeTriageScore({ urgency, specialNeeds, minutesWaiting }) {
+      const base = { Low: 25, Medium: 45, High: 68, Critical: 84 }[urgency] || 45;
+      const vulnBonus = Math.min(18, (specialNeeds?.length || 0) * 6);
+      const waitBonus = Math.min(12, Math.floor((minutesWaiting || 0) / 5));
+      return Math.min(100, base + vulnBonus + waitBonus);
+    }
+
+    function call112() {
+      showToast(state.lang === "te"
+        ? "📞 112 అత్యవసర హెల్ప్‌లైన్‌కు కనెక్ట్ అవుతోంది (డెమో)..."
+        : "📞 Dialing 112 Emergency Control Room (Simulated in demo)...", "danger");
+      try {
+        // Trigger tel link quietly only on mobile or keep toast clear
+      } catch (_) {}
+    }
+
+    function readAlertAloud(text) {
+      if (!("speechSynthesis" in window)) {
+        showToast(state.lang === "te" ? "ఈ బ్రౌజర్‌లో వాయిస్ రీడింగ్ అందుబాటులో లేదు." : "Text-to-speech not supported in this browser.", "warn");
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = state.lang === "te" ? "te-IN" : "en-IN";
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
+      showToast(state.lang === "te" ? "🔊 హెచ్చరిక చదువుతోంది..." : "🔊 Reading alert aloud...", "info");
+    }
+
+    function startVoiceInput(targetType) {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        showToast(state.lang === "te"
+          ? "🎤 వాయిస్ ఇన్‌పుట్ ఈ బ్రౌజర్‌లో సపోర్ట్ లేదు — దయచేసి టైప్ చేయండి."
+          : "🎤 Voice input unsupported in this browser — please type instead.", "warn");
+        return;
+      }
+      const rec = new SpeechRec();
+      rec.lang = state.lang === "te" ? "te-IN" : "en-IN";
+      rec.interimResults = false;
+      rec.maxAlternatives = 1;
+      showToast(state.lang === "te" ? "🎤 వింటోంది... మాట్లాడండి" : "🎤 Listening... Speak now", "info");
+      rec.onresult = (event) => {
+        const transcript = event.results[0][0].transcript;
+        if (targetType === "search") {
+          state.searchQuery = transcript;
+          render();
+          showToast(`🎤 "${transcript}"`, "success");
+        } else if (targetType === "chat") {
+          const inp = document.getElementById("chat-input");
+          if (inp) {
+            inp.value = transcript;
+            sendChatMessage();
+          }
+        }
+      };
+      rec.onerror = () => {
+        showToast(state.lang === "te" ? "🎤 మైక్ అనుమతి లేదా వాయిస్ వినబడలేదు." : "🎤 Mic permission denied or no speech detected.", "warn");
+      };
+      rec.start();
+    }
+
+    function toggleLanguage() {
+      state.lang = state.lang === "en" ? "te" : "en";
+      updateChrome();
+      render();
+    }
+
+    function toggleSimulatedOffline() {
+      state.simulatedOffline = !state.simulatedOffline;
+      handleConnectivityChange();
+    }
+
+    function handleConnectivityChange() {
+      updateChrome();
+      if (!isOffline() && state.offlineQueue.length > 0) {
+        const count = state.offlineQueue.length;
+        state.offlineQueue.forEach(item => {
+          if (item.kind === "request") {
+            item.payload.queued = false;
+            upsertRequestWithDuplicateCheck(item.payload, true);
+          } else if (item.kind === "safe") {
+            state.safeCheckIns += 1;
+          } else if (item.kind === "missing") {
+            state.missingPersons.unshift(item.payload);
+          }
+        });
+        state.offlineQueue = [];
+        state.auditLog.unshift({
+          time: currentTimeStr(),
+          actor: "Offline Sync",
+          action: `Synced ${count} queued offline item(s) to Command`
+        });
+        showToast(state.lang === "te"
+          ? `✅ ఆన్‌లైన్! వేచి ఉన్న ${count} అభ్యర్థనలు పంపబడ్డాయి.`
+          : `✅ Back online! Sent ${count} queued offline request(s).`, "success");
+        updateChrome();
+        render();
+      } else {
+        render();
+      }
+    }
+
+    window.addEventListener("online", () => { state.browserOffline = false; handleConnectivityChange(); });
+    window.addEventListener("offline", () => { state.browserOffline = true; handleConnectivityChange(); });
+
+    function currentTimeStr() {
+      const d = new Date();
+      return d.toTimeString().slice(0, 5);
+    }
+
+    // =========================================================================
+    // NAVIGATION & CHROME UPDATE
+    // =========================================================================
+    function navigate(screen) {
+      state.screen = screen;
+      updateChrome();
+      render();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function updateChrome() {
+      document.getElementById("hdr-title").textContent = t("hdrTitle");
+      document.getElementById("hdr-sub").textContent = t("hdrSub");
+      document.getElementById("btn-lang-toggle").textContent = t("langBtn");
+      document.getElementById("offline-pill-label").textContent = isOffline() ? t("offline") : t("online");
+      document.getElementById("btn-offline-sim").className = isOffline()
+        ? "px-2 py-1.5 rounded-lg text-[11px] font-bold border border-amber-400 bg-amber-500 text-[#071a33] min-h-[38px]"
+        : "px-2 py-1.5 rounded-lg text-[11px] font-bold border border-[#285391] bg-[#0d264a] text-sky-200 hover:bg-[#143566] min-h-[38px]";
+
+      document.getElementById("banner-status").textContent = t("bannerStatus");
+      document.getElementById("banner-sub").textContent = t("bannerSub");
+      document.getElementById("footer-disclaimer").textContent = t("footer");
+      document.getElementById("alert-badge").textContent = state.alerts.length;
+
+      // Offline Banner
+      const offBanner = document.getElementById("offline-banner");
+      if (isOffline()) {
+        offBanner.classList.remove("hidden");
+        document.getElementById("offline-banner-text").textContent = `📡 ${t("offlineBanner")}`;
+        document.getElementById("offline-queue-badge").textContent = `${state.offlineQueue.length} ${t("queuedSuffix")}`;
+      } else {
+        offBanner.classList.add("hidden");
+      }
+
+      // Top quick nav pills
+      document.querySelectorAll("[data-nav-pill]").forEach(btn => {
+        const key = btn.getAttribute("data-nav-pill");
+        btn.textContent = I18N[state.lang].navPills[key];
+        const active = state.screen === key;
+        btn.className = active
+          ? "nav-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-extrabold border bg-[#ff8f1f] text-[#071a33] border-[#ff8f1f]"
+          : "nav-pill shrink-0 px-3 py-1.5 rounded-full text-xs font-bold border bg-[#0d264a] text-slate-200 border-[#244c85] hover:border-amber-400";
+      });
+
+      // Bottom nav tabs
+      document.querySelectorAll("[data-bottom-nav]").forEach(btn => {
+        const key = btn.getAttribute("data-bottom-nav");
+        btn.querySelector(".tab-label").textContent = I18N[state.lang].bottomTabs[key];
+        const active = state.screen === key ||
+          (key === "map" && state.screen === "route") ||
+          (key === "chat" && state.screen === "swarm") ||
+          (key === "home" && state.screen === "alerts");
+        btn.className = active
+          ? "bottom-tab min-h-[58px] flex flex-col items-center justify-center rounded-xl text-[11px] font-extrabold gap-0.5 bg-[#143566] text-[#ff8f1f] border border-[#2c599d]"
+          : "bottom-tab min-h-[58px] flex flex-col items-center justify-center rounded-xl text-[11px] font-bold gap-0.5 text-slate-300 hover:bg-[#0d264a]";
+      });
+
+      // Modals text
+      document.getElementById("sos-modal-title").textContent = t("sosModalTitle");
+      document.getElementById("sos-modal-sub").textContent = t("sosModalSub");
+      document.getElementById("sos-opt-food").textContent = t("sosFood");
+      document.getElementById("sos-opt-water").textContent = t("sosWater");
+      document.getElementById("sos-opt-med").textContent = t("sosMed");
+      document.getElementById("sos-opt-rescue").textContent = t("sosRescue");
+      document.getElementById("sos-call-112").textContent = t("sosCall112");
+
+      document.getElementById("evac-badge").textContent = t("evacBadge");
+      document.getElementById("evac-listen").textContent = t("evacListen");
+      document.getElementById("evac-title").textContent = t("evacTitle");
+      document.getElementById("evac-desc").textContent = t("evacDesc");
+      document.getElementById("evac-camp-info").textContent = t("evacCampInfo");
+      document.getElementById("evac-route-info").textContent = t("evacRouteInfo");
+      document.getElementById("evac-btn-map").textContent = t("evacBtnMap");
+      document.getElementById("evac-btn-safe").textContent = t("evacBtnSafe");
+      document.getElementById("evac-btn-112").textContent = t("evacBtn112");
+      document.getElementById("evac-btn-dismiss").textContent = t("evacBtnDismiss");
+    }
+
+    // =========================================================================
+    // SOS & EVACUATION MODALS
+    // =========================================================================
+    function openSosModal() {
+      document.getElementById("sos-modal").classList.remove("hidden");
+    }
+    function closeSosModal() {
+      document.getElementById("sos-modal").classList.add("hidden");
+    }
+    function submitQuickSos(category) {
+      closeSosModal();
+      const newReq = {
+        id: "SOS-" + Math.floor(200 + Math.random() * 799),
+        name: state.lang === "te" ? "SOS పౌరుడు (GPS)" : "SOS Citizen (Auto GPS)",
+        phone: "112-GPS",
+        village: "Pulivendla Road",
+        gps: "14.1995° N, 79.1320° E",
+        item: category === "Rescue" ? "Medicine" : category,
+        people: 4,
+        urgency: "Critical",
+        specialNeeds: category === "Rescue" ? ["Elderly"] : [],
+        minutesWaiting: 0,
+        triageScore: category === "Rescue" ? 99 : 94,
+        statusStep: 0,
+        truck: "T-03",
+        mergedCount: 1,
+        acceptedByVolunteer: false,
+        queued: isOffline()
+      };
+      if (isOffline()) {
+        state.offlineQueue.push({ kind: "request", payload: newReq });
+        showToast(state.lang === "te"
+          ? `📴 ఆఫ్‌లైన్: ${category} SOS క్యూలో సేవ్ చేయబడింది!`
+          : `📴 Offline: ${category} SOS queued & will send automatically.`, "warn");
+      } else {
+        upsertRequestWithDuplicateCheck(newReq, false);
+        showToast(state.lang === "te"
+          ? `🚨 ${category} SOS పంపబడింది! ట్రాకర్ చూడండి.`
+          : `🚨 ${category} SOS sent with GPS! Tracking live below.`, "danger");
+      }
+      navigate("help");
+    }
+
+    function openEvacuateModal() {
+      document.getElementById("evacuate-modal").classList.remove("hidden");
+    }
+    function closeEvacuateModal() {
+      document.getElementById("evacuate-modal").classList.add("hidden");
+    }
+    function dismissEvacuateAndGo(screen) {
+      closeEvacuateModal();
+      state.selectedPinId = "camp_zp";
+      navigate(screen);
+    }
+    function markUserSafeFromModal() {
+      closeEvacuateModal();
+      recordSafeCheckIn();
+    }
+
+    // =========================================================================
+    // REQUESTS, TRIAGE & DUPLICATE MERGE LOGIC
+    // =========================================================================
+    function upsertRequestWithDuplicateCheck(req, fromSync) {
+      // Check duplicate in same village with matching item & not yet delivered
+      const existing = state.requests.find(r =>
+        r.village === req.village && r.item === req.item && r.statusStep < 4
+      );
+      if (existing) {
+        existing.people += req.people;
+        existing.mergedCount += 1;
+        existing.triageScore = Math.max(existing.triageScore, req.triageScore, 85);
+        existing.specialNeeds = Array.from(new Set([...existing.specialNeeds, ...req.specialNeeds]));
+        state.lastMergeMessage = `${t("duplicateNotice")} ${req.village} (${existing.id})`;
+        state.auditLog.unshift({
+          time: currentTimeStr(),
+          actor: "Delivery Agent",
+          action: `Duplicate merge: ${req.village} (${req.item}) combined into ${existing.id}`
+        });
+        if (!fromSync) {
+          showToast(state.lastMergeMessage, "warn");
+        }
+      } else {
+        state.lastMergeMessage = null;
+        state.requests.unshift(req);
+        state.auditLog.unshift({
+          time: currentTimeStr(),
+          actor: "Citizen Request",
+          action: `New ${req.urgency} request ${req.id} (${req.item}) from ${req.village}`
+        });
+      }
+      // Sort by triage score descending
+      state.requests.sort((a, b) => b.triageScore - a.triageScore);
+    }
+
+    function recordSafeCheckIn() {
+      if (isOffline()) {
+        state.offlineQueue.push({ kind: "safe", payload: true });
+        showToast(state.lang === "te" ? "📴 సురక్షిత సందేశం ఆఫ్‌లైన్ క్యూలో సేవ్ అయింది." : "📴 'I am Safe' check-in queued offline.", "warn");
+      } else {
+        state.safeCheckIns += 1;
+        state.auditLog.unshift({ time: currentTimeStr(), actor: "Safe Check-in", action: "Citizen marked safe in Rajampet" });
+        showToast(state.lang === "te" ? `✅ మీరు సురక్షితంగా ఉన్నారని నమోదైంది! (మొత్తం: ${state.safeCheckIns})` : `✅ Safe check-in recorded! (Total safe: ${state.safeCheckIns})`, "success");
+      }
+      updateChrome();
+      render();
+    }
+
+    // =========================================================================
+    // SCREEN 1: HOME
+    // =========================================================================
+    function renderHome() {
+      const filteredAlerts = state.alerts.filter(a =>
+        !state.searchQuery ||
+        tx(a.title).toLowerCase().includes(state.searchQuery.toLowerCase()) ||
+        a.area.toLowerCase().includes(state.searchQuery.toLowerCase())
+      );
+
+      const quickTiles = [
+        { screen: "help", icon: "📦", color: "bg-[#143566] border-amber-400/60", label: { en: "Request Aid", te: "సహాయం కోరండి" } },
+        { screen: "map", icon: "🗺️", color: "bg-[#143566] border-sky-400/60", label: { en: "Camps & Map", te: "శిబిరాలు & మ్యాప్" } },
+        { screen: "route", icon: "🛣️", color: "bg-[#143566] border-emerald-400/60", label: { en: "Safe Routes", te: "సురక్షిత దారులు" } },
+        { screen: "swarm", icon: "🤖", color: "bg-[#143566] border-purple-400/60", label: { en: "AI Swarm", te: "AI బృందం" } },
+        { screen: "chat", icon: "💬", color: "bg-[#143566] border-orange-400/60", label: { en: "Raksha AI", te: "రక్ష AI చాట్" } },
+        { screen: "dashboard", icon: "📊", color: "bg-[#143566] border-cyan-400/60", label: { en: "Control Hub", te: "కంట్రోల్ హబ్" } }
+      ];
+
+      return `
+        <div class="screen-enter space-y-4">
+          <!-- Illustrated SVG Flood Relief Hero Scene + Big SOS -->
+          <section class="card-surface p-3.5 relative overflow-hidden">
+            <!-- Custom Illustrated SVG Scene of Rajampet Flood Relief -->
+            <svg viewBox="0 0 360 110" class="w-full h-24 rounded-xl bg-[#041021] border border-[#1a3d73] mb-3" aria-label="Rajampet Flood Relief Scene">
+              <defs>
+                <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#071a33"/>
+                  <stop offset="100%" stop-color="#102e59"/>
+                </linearGradient>
+              </defs>
+              <rect width="360" height="110" fill="url(#skyGrad)"/>
+              <!-- Animated Rain -->
+              <g stroke="#60a5fa" stroke-width="1.4" stroke-linecap="round">
+                <line x1="40" y1="12" x2="34" y2="26" class="rain-line"/>
+                <line x1="95" y1="8" x2="89" y2="22" class="rain-line" style="animation-delay:.3s"/>
+                <line x1="165" y1="15" x2="159" y2="29" class="rain-line" style="animation-delay:.6s"/>
+                <line x1="230" y1="10" x2="224" y2="24" class="rain-line" style="animation-delay:.2s"/>
+                <line x1="305" y1="14" x2="299" y2="28" class="rain-line" style="animation-delay:.5s"/>
+              </g>
+              <!-- Hills of Annamayya / Seshachalam -->
+              <path d="M0 78 Q55 38 120 75 T250 72 T360 76 L360 110 L0 110 Z" fill="#0d2b52"/>
+              <!-- Flooded Cheyyeru River -->
+              <path d="M0 84 Q90 76 180 86 T360 82 L360 110 L0 110 Z" fill="#0369a1" opacity="0.85"/>
+              <path d="M0 95 Q100 89 190 96 T360 93" fill="none" stroke="#7dd3fc" stroke-width="2" class="river-animate"/>
+              <!-- Relief Camp Building on Higher Ground -->
+              <rect x="260" y="48" width="54" height="30" rx="3" fill="#1e3a5f" stroke="#ff8f1f" stroke-width="1.5"/>
+              <polygon points="256,48 287,32 318,48" fill="#e53935"/>
+              <rect x="280" y="62" width="12" height="16" fill="#ff8f1f"/>
+              <!-- Rescue Boat -->
+              <path d="M72 86 L108 86 L100 94 L80 94 Z" fill="#ff8f1f"/>
+              <circle cx="88" cy="80" r="4" fill="#fde047"/>
+              <!-- Drone / Helicopter Beacon -->
+              <rect x="165" y="26" width="24" height="9" rx="4" fill="#e2e8f0"/>
+              <line x1="158" y1="22" x2="196" y2="22" stroke="#ff8f1f" stroke-width="2"/>
+              <circle cx="177" cy="36" r="2.5" fill="#e53935"/>
+            </svg>
+
+            <!-- Big Pulsing SOS Button -->
+            <button onclick="openSosModal()" class="btn-56 sos-pulse w-full bg-[#e53935] hover:bg-red-600 text-white py-4 px-4 rounded-2xl border-2 border-red-300 shadow-lg flex-col gap-1">
+              <div class="flex items-center gap-2.5 text-xl font-black tracking-wide">
+                <span class="text-2xl">🆘</span>
+                <span>${t("sosButtonMain")}</span>
+              </div>
+              <span class="text-xs font-semibold text-red-100">${t("sosButtonSub")}</span>
+            </button>
+
+            <div class="grid grid-cols-2 gap-2 mt-2.5">
+              <button onclick="recordSafeCheckIn()" class="btn-56 bg-emerald-600 hover:bg-emerald-500 text-white text-xs px-3 rounded-xl">
+                ✅ <span>${t("iAmSafeQuick")} (${state.safeCheckIns})</span>
+              </button>
+              <button onclick="openEvacuateModal()" class="btn-56 bg-[#ff8f1f] hover:brightness-110 text-[#071a33] text-xs px-3 rounded-xl">
+                ⚠️ <span>${t("previewEvacBtn")}</span>
+              </button>
+            </div>
+          </section>
+
+          <!-- Search Bar with Voice Input -->
+          <section class="card-surface p-3 space-y-2">
+            <div class="flex items-center gap-2">
+              <div class="relative flex-1">
+                <input id="home-search-input" type="text" value="${escapeHtml(state.searchQuery)}"
+                  oninput="handleHomeSearch(this.value)"
+                  placeholder="${t("searchPlaceholder")}"
+                  class="w-full min-h-[56px] pl-10 pr-3 rounded-xl bg-[#041021] border border-[#2a5492] text-white placeholder-slate-400 text-sm font-medium focus:outline-none focus:border-[#ff8f1f]" />
+                <span class="absolute left-3 top-1/2 -translate-y-1/2 text-lg">🔍</span>
+              </div>
+              <button onclick="startVoiceInput('search')" title="${t("voiceTip")}"
+                class="btn-56 w-14 shrink-0 bg-[#ff8f1f] text-[#071a33] text-xl">
+                🎤
+              </button>
+            </div>
+            ${state.searchQuery ? (() => {
+              const sq = state.searchQuery.trim().toLowerCase();
+              const matchedSupplies = SUPPLY_CATALOG.filter(s => tx(s.name).toLowerCase().includes(sq) || s.id.toLowerCase().includes(sq));
+              const matchedPins = MAP_PINS.filter(p => tx(p.name).toLowerCase().includes(sq) || tx(p.stock).toLowerCase().includes(sq));
+              return `
+                <div class="space-y-1.5 pt-1">
+                  <div class="flex items-center justify-between text-xs text-amber-300 px-1">
+                    <span>${state.lang === "te" ? "శోధన ఫలితాలు" : "Matches for"}: "${escapeHtml(state.searchQuery)}" (${matchedSupplies.length + matchedPins.length + filteredAlerts.length})</span>
+                    <button onclick="state.searchQuery=''; state.supplySearch=''; render();" class="underline font-bold">${state.lang === "te" ? "క్లియర్" : "Clear"}</button>
+                  </div>
+                  ${matchedSupplies.map(s => `
+                    <button onclick="state.selectedSupplyId='${s.id}'; navigate('help');" class="w-full min-h-[56px] flex items-center justify-between px-3 py-2 rounded-xl bg-[#041021] border border-amber-400/50 text-left text-xs">
+                      <span class="font-bold text-white">${s.emoji} ${tx(s.name)}</span>
+                      <span class="text-emerald-300 font-extrabold">${s.stock} ${tx(s.unit)} →</span>
+                    </button>
+                  `).join("")}
+                  ${matchedPins.map(p => `
+                    <button onclick="state.selectedPinId='${p.id}'; navigate('map');" class="w-full min-h-[56px] flex items-center justify-between px-3 py-2 rounded-xl bg-[#041021] border border-sky-400/50 text-left text-xs">
+                      <span class="font-bold text-white">📍 ${tx(p.name)}</span>
+                      <span class="text-sky-300 font-extrabold">${p.distance} km →</span>
+                    </button>
+                  `).join("")}
+                </div>
+              `;
+            })() : ""}
+          </section>
+
+          <!-- Live Weather & Cheyyeru River Level -->
+          <section class="card-surface p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-sm font-extrabold text-white flex items-center gap-1.5">
+                <span>⛈️</span> ${t("liveWeatherTitle")}
+              </h2>
+              <span class="text-[11px] px-2 py-0.5 rounded-full bg-red-500/20 border border-red-400 text-red-200 font-bold">LIVE</span>
+            </div>
+
+            <div class="grid grid-cols-3 gap-2 text-center">
+              <div class="bg-[#041021] border border-[#1d4175] rounded-xl p-2.5">
+                <div class="text-lg">🌧️</div>
+                <div class="text-base font-black text-sky-300">48 <span class="text-[10px]">mm/hr</span></div>
+                <div class="text-[11px] text-slate-300 font-semibold">${t("rainRate")}</div>
+              </div>
+              <div class="bg-[#041021] border border-[#1d4175] rounded-xl p-2.5">
+                <div class="text-lg">💨</div>
+                <div class="text-base font-black text-amber-300">54 <span class="text-[10px]">km/h</span></div>
+                <div class="text-[11px] text-slate-300 font-semibold">${t("windSpeed")}</div>
+              </div>
+              <div class="bg-[#041021] border border-[#1d4175] rounded-xl p-2.5">
+                <div class="text-lg">🌡️</div>
+                <div class="text-base font-black text-emerald-300">27°C</div>
+                <div class="text-[11px] text-slate-300 font-semibold">${t("tempLabel")}</div>
+              </div>
+            </div>
+
+            <!-- Flood Level vs Danger Mark -->
+            <div class="bg-[#041021] border border-red-500/50 rounded-xl p-3 space-y-1.5">
+              <div class="flex items-center justify-between text-xs font-bold">
+                <span class="text-white">🌊 ${t("riverLevel")}</span>
+                <span class="text-red-300">6.4m / <span class="text-amber-300">${t("dangerMark")}</span></span>
+              </div>
+              <div class="w-full h-3.5 bg-slate-800 rounded-full overflow-hidden relative">
+                <div class="h-full bg-gradient-to-r from-sky-400 via-[#ff8f1f] to-[#e53935]" style="width: 86%"></div>
+                <div class="absolute top-0 bottom-0 w-0.5 bg-white" style="left: 78%" title="Danger Mark 6.0m"></div>
+              </div>
+            </div>
+
+            <!-- 3-Day Forecast -->
+            <div>
+              <div class="text-xs font-bold text-slate-300 mb-2">${t("forecast3Day")}</div>
+              <div class="grid grid-cols-3 gap-2">
+                ${WEATHER_FORECAST.map(f => `
+                  <div class="bg-[#091c38] border border-[#1c4075] rounded-xl p-2 text-center">
+                    <div class="text-[11px] font-bold text-amber-300">${tx(f.day)}</div>
+                    <div class="text-2xl my-1 animate-pulse">${f.icon}</div>
+                    <div class="text-xs font-extrabold text-white">${f.temp} • ${f.rain}</div>
+                    <div class="text-[10px] text-slate-300">${tx(f.desc)}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </section>
+
+          <!-- Quick Action Tiles (Icon-first >= 56px) -->
+          <section class="space-y-2">
+            <h2 class="text-sm font-extrabold text-white px-1">${t("quickActionsTitle")}</h2>
+            <div class="grid grid-cols-2 gap-2.5">
+              ${quickTiles.map(q => `
+                <button onclick="navigate('${q.screen}')" class="btn-56 ${q.color} border text-white px-3 py-3 justify-start text-left shadow">
+                  <span class="text-2xl shrink-0">${q.icon}</span>
+                  <span class="text-sm font-extrabold leading-tight">${tx(q.label)}</span>
+                </button>
+              `).join("")}
+            </div>
+          </section>
+
+          <!-- Live Alerts Preview -->
+          <section class="space-y-2">
+            <div class="flex items-center justify-between px-1">
+              <h2 class="text-sm font-extrabold text-white">${t("liveAlertsTitle")}</h2>
+              <button onclick="navigate('alerts')" class="text-xs font-bold text-[#ff8f1f] underline">${t("viewAllAlerts")} →</button>
+            </div>
+            ${filteredAlerts.length === 0 ? `
+              <div class="card-surface p-4 text-center text-xs text-slate-300">
+                ${state.lang === "te" ? "ఈ శోధనకు హెచ్చరికలు లేవు." : "No matching alerts found."}
+              </div>
+            ` : filteredAlerts.slice(0, 2).map(a => renderAlertCard(a)).join("")}
+          </section>
+        </div>
+      `;
+    }
+
+    function handleHomeSearch(val) {
+      state.searchQuery = val;
+      // If user searches a supply keyword, sync supplySearch too
+      state.supplySearch = val;
+      render();
+      const inp = document.getElementById("home-search-input");
+      if (inp) {
+        inp.focus();
+        inp.setSelectionRange(val.length, val.length);
+      }
+    }
+
+    // =========================================================================
+    // SCREEN 2: NEED HELP
+    // =========================================================================
+    function renderNeedHelp() {
+      const q = state.supplySearch.trim().toLowerCase();
+      const filteredCatalog = SUPPLY_CATALOG.filter(item =>
+        !q ||
+        tx(item.name).toLowerCase().includes(q) ||
+        tx(item.use).toLowerCase().includes(q) ||
+        item.id.toLowerCase().includes(q)
+      );
+
+      const sortedRequests = [...state.requests].sort((a, b) => b.triageScore - a.triageScore);
+      const steps = I18N[state.lang].timelineSteps;
+
+      return `
+        <div class="screen-enter space-y-4">
+          <h1 class="text-lg font-extrabold text-white flex items-center gap-2">
+            <span>🆘</span> ${t("helpTitle")}
+          </h1>
+
+          <!-- Searchable Supply Catalog -->
+          <section class="card-surface p-3.5 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <h2 class="text-sm font-extrabold text-amber-300">${t("catalogTitle")}</h2>
+            </div>
+            <input type="text" value="${escapeHtml(state.supplySearch)}"
+              oninput="state.supplySearch=this.value; render();"
+              placeholder="${t("searchSupplies")}"
+              class="w-full min-h-[48px] px-3 rounded-xl bg-[#041021] border border-[#2a5492] text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#ff8f1f]" />
+
+            ${filteredCatalog.length === 0 ? `
+              <div class="p-4 text-center text-xs text-slate-300 bg-[#041021] rounded-xl">
+                ${state.lang === "te" ? "వస్తువులు కనుగొనబడలేదు." : "No matching supplies found."}
+              </div>
+            ` : `
+              <div class="grid grid-cols-2 gap-2.5">
+                ${filteredCatalog.map(item => {
+                  const selected = state.selectedSupplyId === item.id;
+                  return `
+                    <button onclick="state.selectedSupplyId='${item.id}'; render();"
+                      class="p-3 rounded-xl border text-left transition bg-gradient-to-br ${item.bg} ${selected ? "ring-2 ring-[#ff8f1f] border-[#ff8f1f]" : ""}">
+                      <div class="flex items-center justify-between mb-1">
+                        <span class="text-3xl">${item.emoji}</span>
+                        <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-[#071a33] text-emerald-300 border border-emerald-500/40">
+                          ${item.stock} ${tx(item.unit)}
+                        </span>
+                      </div>
+                      <div class="text-xs font-extrabold text-white leading-snug">${tx(item.name)}</div>
+                      <div class="text-[10px] text-slate-300 mt-0.5 leading-tight">${tx(item.use)}</div>
+                    </button>
+                  `;
+                }).join("")}
+              </div>
+            `}
+          </section>
+
+          <!-- Help Request Form -->
+          <section class="card-surface p-3.5 space-y-3">
+            <h2 class="text-sm font-extrabold text-white">${t("formTitle")}</h2>
+            <p class="text-[11px] text-sky-200 bg-[#041021] border border-[#1d4175] rounded-lg px-2.5 py-1.5">
+              🧠 ${t("triageExplain")}
+            </p>
+            ${state.lastMergeMessage ? `
+              <div class="text-xs font-bold bg-amber-500/20 border border-amber-400 text-amber-200 rounded-xl p-2.5">
+                🤝 ${escapeHtml(state.lastMergeMessage)}
+              </div>
+            ` : ""}
+
+            <form onsubmit="submitHelpForm(event)" class="space-y-3">
+              <div class="grid grid-cols-1 gap-2.5">
+                <input id="req-name" type="text" placeholder="${t("yourName")}"
+                  class="w-full min-h-[52px] px-3 rounded-xl bg-[#041021] border border-[#2a5492] text-sm text-white placeholder-slate-400" />
+                <input id="req-phone" type="tel" maxlength="10" placeholder="${t("phoneNumber")}"
+                  class="w-full min-h-[52px] px-3 rounded-xl bg-[#041021] border border-[#2a5492] text-sm text-white placeholder-slate-400" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <select id="req-village" class="min-h-[52px] px-2.5 rounded-xl bg-[#041021] border border-[#2a5492] text-sm text-white font-semibold">
+                  ${VILLAGES.map(v => `<option value="${v.id}">${tx(v)}</option>`).join("")}
+                </select>
+                <button type="button" onclick="autoFillGps()" class="btn-56 bg-[#143566] border border-sky-400/60 text-sky-200 text-xs px-2">
+                  📍 <span>${t("gpsBtn")}</span>
+                </button>
+              </div>
+              <div id="req-gps-display" class="text-[11px] text-emerald-300 font-semibold px-1 hidden"></div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label class="text-[11px] text-slate-300 font-bold block mb-1">${t("peopleCount")}</label>
+                  <input id="req-people" type="number" min="1" max="100" value="4"
+                    class="w-full min-h-[52px] px-3 rounded-xl bg-[#041021] border border-[#2a5492] text-sm text-white font-bold" />
+                </div>
+                <div>
+                  <label class="text-[11px] text-slate-300 font-bold block mb-1">${t("urgencyLabel")}</label>
+                  <select id="req-urgency" class="w-full min-h-[52px] px-2.5 rounded-xl bg-[#041021] border border-[#2a5492] text-sm text-white font-bold">
+                    <option value="Critical">🔴 Critical</option>
+                    <option value="High">🟠 High</option>
+                    <option value="Medium">🟡 Medium</option>
+                    <option value="Low">🟢 Low</option>
+                  </select>
+                </div>
+              </div>
+
+              <div>
+                <div class="text-[11px] text-slate-300 font-bold mb-1.5">${t("specialNeeds")}</div>
+                <div class="grid grid-cols-2 gap-2 text-xs">
+                  <label class="flex items-center gap-2 bg-[#041021] border border-[#244c85] rounded-xl px-3 py-2.5 cursor-pointer">
+                    <input type="checkbox" name="specNeed" value="Elderly" class="w-4 h-4 accent-[#ff8f1f]" />
+                    <span>👴 ${state.lang === "te" ? "వృద్ధులు" : "Elderly"}</span>
+                  </label>
+                  <label class="flex items-center gap-2 bg-[#041021] border border-[#244c85] rounded-xl px-3 py-2.5 cursor-pointer">
+                    <input type="checkbox" name="specNeed" value="Pregnant" class="w-4 h-4 accent-[#ff8f1f]" />
+                    <span>🤰 ${state.lang === "te" ? "గర్భిణీ" : "Pregnant"}</span>
+                  </label>
+                  <label class="flex items-center gap-2 bg-[#041021] border border-[#244c85] rounded-xl px-3 py-2.5 cursor-pointer">
+                    <input type="checkbox" name="specNeed" value="Disabled" class="w-4 h-4 accent-[#ff8f1f]" />
+                    <span>♿ ${state.lang === "te" ? "దివ్యాంగులు" : "Disabled"}</span>
+                  </label>
+                  <label class="flex items-center gap-2 bg-[#041021] border border-[#244c85] rounded-xl px-3 py-2.5 cursor-pointer">
+                    <input type="checkbox" name="specNeed" value="Infant" class="w-4 h-4 accent-[#ff8f1f]" />
+                    <span>👶 ${state.lang === "te" ? "పసిపిల్లలు" : "Infant"}</span>
+                  </label>
+                </div>
+              </div>
+
+              <div id="help-form-error" class="hidden text-xs font-bold text-red-300 bg-red-950/60 border border-red-400 rounded-xl p-2.5"></div>
+
+              <button type="submit" class="btn-56 w-full bg-[#e53935] hover:bg-red-600 text-white text-base shadow-lg">
+                🚨 <span>${t("submitHelp")} (${state.selectedSupplyId})</span>
+              </button>
+            </form>
+          </section>
+
+          <!-- Request Tracker Timeline -->
+          <section class="card-surface p-3.5 space-y-3">
+            <h2 class="text-sm font-extrabold text-white">${t("trackerTitle")}</h2>
+            <div class="space-y-3">
+              ${sortedRequests.map(req => `
+                <div class="bg-[#041021] border border-[#1e447a] rounded-xl p-3 space-y-2.5">
+                  <div class="flex items-start justify-between gap-2">
+                    <div>
+                      <div class="flex items-center gap-1.5 flex-wrap">
+                        <span class="text-xs font-black text-[#ff8f1f]">${req.id}</span>
+                        <span class="text-xs font-extrabold text-white">${escapeHtml(req.name)}</span>
+                        ${req.mergedCount > 1 ? `<span class="text-[10px] px-1.5 py-0.5 rounded bg-amber-500/20 border border-amber-400 text-amber-200 font-bold">${t("mergedBadge")} ×${req.mergedCount}</span>` : ""}
+                      </div>
+                      <div class="text-[11px] text-slate-300 mt-0.5">
+                        📍 ${req.village} • 📦 ${req.item} • 👥 ${req.people}
+                        ${req.specialNeeds.length ? ` • ⚠️ ${req.specialNeeds.join(", ")}` : ""}
+                      </div>
+                    </div>
+                    <div class="text-right shrink-0">
+                      <div class="text-xs font-black px-2 py-1 rounded-lg ${req.triageScore >= 85 ? "bg-[#e53935] text-white" : "bg-[#ff8f1f] text-[#071a33]"}">
+                        ${t("triageScore")}: ${req.triageScore}/100
+                      </div>
+                      <div class="text-[10px] text-slate-400 mt-0.5">${req.minutesWaiting}m wait</div>
+                    </div>
+                  </div>
+
+                  <!-- 5-Step Progress Timeline -->
+                  <div class="grid grid-cols-5 gap-1 pt-1">
+                    ${steps.map((label, idx) => {
+                      const done = idx <= req.statusStep;
+                      return `
+                        <div class="flex flex-col items-center text-center">
+                          <div class="w-6 h-6 rounded-full flex items-center justify-center text-[10px] font-black border ${done ? "bg-emerald-500 text-[#041021] border-emerald-300" : "bg-[#0d264a] text-slate-400 border-[#285391]"}">
+                            ${done ? "✓" : idx + 1}
+                          </div>
+                          <span class="text-[9px] leading-tight mt-1 ${done ? "text-emerald-300 font-bold" : "text-slate-400"}">${label}</span>
+                        </div>
+                      `;
+                    }).join("")}
+                  </div>
+
+                  ${req.statusStep < 4 ? `
+                    <button onclick="advanceRequestStep('${req.id}')" class="btn-56 w-full py-2 rounded-xl bg-[#143566] hover:bg-[#1c4685] text-sky-200 text-xs font-bold border border-[#2a5492]">
+                      ⏩ ${t("advanceStep")}
+                    </button>
+                  ` : ""}
+                </div>
+              `).join("")}
+            </div>
+          </section>
+
+          <!-- I am Safe + Report Missing Person -->
+          <section class="grid grid-cols-1 gap-3">
+            <div class="card-surface p-3.5 space-y-2">
+              <div class="text-xs text-slate-300">${t("safeSub")}</div>
+              <button onclick="recordSafeCheckIn()" class="btn-56 w-full bg-emerald-500 hover:bg-emerald-400 text-[#041021] text-base">
+                ✅ <span>${t("safeBtn")} (${state.safeCheckIns})</span>
+              </button>
+            </div>
+
+            <div class="card-surface p-3.5 space-y-3">
+              <h2 class="text-sm font-extrabold text-amber-300">🔍 ${t("missingTitle")}</h2>
+              <form onsubmit="submitMissingForm(event)" class="space-y-2">
+                <input id="miss-name" type="text" placeholder="${state.lang === "te" ? "పేరు & వయస్సు" : "Person Name & Age"}"
+                  class="w-full min-h-[48px] px-3 rounded-xl bg-[#041021] border border-[#2a5492] text-sm text-white" />
+                <input id="miss-area" type="text" placeholder="${state.lang === "te" ? "చివరిసారి చూసిన ప్రాంతం" : "Last Seen Area (e.g. Nandalur)"}"
+                  class="w-full min-h-[48px] px-3 rounded-xl bg-[#041021] border border-[#2a5492] text-sm text-white" />
+                <input id="miss-desc" type="text" placeholder="${state.lang === "te" ? "గుర్తులు & ఫోన్ నంబర్" : "Clothing / Contact Phone"}"
+                  class="w-full min-h-[48px] px-3 rounded-xl bg-[#041021] border border-[#2a5492] text-sm text-white" />
+                <button type="submit" class="btn-56 w-full bg-[#ff8f1f] text-[#071a33] text-sm">
+                  📢 <span>${t("missingBtn")}</span>
+                </button>
+              </form>
+              <div class="space-y-2 pt-1">
+                <div class="text-xs font-bold text-slate-300">${t("missingListTitle")} (${state.missingPersons.length})</div>
+                ${state.missingPersons.map(m => `
+                  <div class="bg-[#041021] border border-[#244c85] rounded-xl p-2.5 text-xs">
+                    <div class="font-extrabold text-white">${escapeHtml(m.name)} — <span class="text-amber-300">${escapeHtml(m.area)}</span></div>
+                    <div class="text-slate-300 mt-0.5">${escapeHtml(m.desc)} • 📞 ${escapeHtml(m.contact)}</div>
+                    <div class="text-[10px] text-emerald-300 font-bold mt-1">Status: ${escapeHtml(m.status)}</div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function autoFillGps() {
+      const sel = document.getElementById("req-village");
+      const v = VILLAGES.find(x => x.id === (sel ? sel.value : "Nandalur")) || VILLAGES[0];
+      const disp = document.getElementById("req-gps-display");
+      if (disp) {
+        disp.textContent = `📡 GPS Locked: ${v.gps} (${tx(v)}, Rajampet Mandal)`;
+        disp.classList.remove("hidden");
+      }
+      showToast(`📍 GPS locked near ${tx(v)}`, "success");
+    }
+
+    function submitHelpForm(e) {
+      e.preventDefault();
+      const name = document.getElementById("req-name").value.trim();
+      const phone = document.getElementById("req-phone").value.trim();
+      const village = document.getElementById("req-village").value;
+      const people = Math.max(1, parseInt(document.getElementById("req-people").value || "1", 10));
+      const urgency = document.getElementById("req-urgency").value;
+      const specialNeeds = Array.from(document.querySelectorAll('input[name="specNeed"]:checked')).map(c => c.value);
+      const errBox = document.getElementById("help-form-error");
+
+      if (!name || !/^\d{10}$/.test(phone)) {
+        errBox.textContent = state.lang === "te"
+          ? "⚠️ దయచేసి పేరు మరియు సరైన 10-అంకెల ఫోన్ నంబర్ నమోదు చేయండి."
+          : "⚠️ Please enter your name and a valid 10-digit phone number.";
+        errBox.classList.remove("hidden");
+        return;
+      }
+      errBox.classList.add("hidden");
+
+      const vObj = VILLAGES.find(v => v.id === village) || VILLAGES[0];
+      const triageScore = computeTriageScore({ urgency, specialNeeds, minutesWaiting: 1 });
+      const newReq = {
+        id: "REQ-" + Math.floor(105 + Math.random() * 890),
+        name,
+        phone,
+        village,
+        gps: vObj.gps,
+        item: state.selectedSupplyId,
+        people,
+        urgency,
+        specialNeeds,
+        minutesWaiting: 1,
+        triageScore,
+        statusStep: 0,
+        truck: village === "Penagalur" ? "T-02" : (village === "Nandalur" ? "T-01" : "T-03"),
+        mergedCount: 1,
+        acceptedByVolunteer: false,
+        queued: isOffline()
+      };
+
+      if (isOffline()) {
+        state.offlineQueue.push({ kind: "request", payload: newReq });
+        showToast(state.lang === "te" ? "📴 ఆఫ్‌లైన్ క్యూలో సేవ్ అయింది!" : "📴 Offline: Request queued and will send when connected.", "warn");
+      } else {
+        upsertRequestWithDuplicateCheck(newReq, false);
+        showToast(state.lang === "te" ? `✅ అభ్యర్థన ${newReq.id} నమోదైంది (స్కోర్ ${triageScore})` : `✅ Request ${newReq.id} submitted! AI Triage Score: ${triageScore}/100`, "success");
+      }
+      updateChrome();
+      render();
+    }
+
+    function advanceRequestStep(id) {
+      const req = state.requests.find(r => r.id === id);
+      if (req && req.statusStep < 4) {
+        req.statusStep += 1;
+        state.auditLog.unshift({
+          time: currentTimeStr(),
+          actor: "Tracker Update",
+          action: `${req.id} advanced to ${I18N.en.timelineSteps[req.statusStep]}`
+        });
+        render();
+      }
+    }
+
+    function submitMissingForm(e) {
+      e.preventDefault();
+      const name = document.getElementById("miss-name").value.trim();
+      const area = document.getElementById("miss-area").value.trim();
+      const desc = document.getElementById("miss-desc").value.trim();
+      if (!name || !area) {
+        showToast(state.lang === "te" ? "దయచేసి పేరు & ప్రాంతం నమోదు చేయండి." : "Please enter person name & last seen area.", "warn");
+        return;
+      }
+      const entry = {
+        id: "MP-" + Math.floor(15 + Math.random() * 80),
+        name,
+        area,
+        desc: desc || "No extra description",
+        contact: "Control Room 112",
+        status: "Alert Broadcast to Volunteers"
+      };
+      if (isOffline()) {
+        state.offlineQueue.push({ kind: "missing", payload: entry });
+        showToast("📴 Missing person report queued offline.", "warn");
+      } else {
+        state.missingPersons.unshift(entry);
+        state.auditLog.unshift({ time: currentTimeStr(), actor: "Missing Desk", action: `Missing report filed: ${name} (${area})` });
+        showToast("✅ Missing person alert broadcast to field teams.", "success");
+      }
+      updateChrome();
+      render();
+    }
+
+    // =========================================================================
+    // SCREEN 3: MAP (Custom SVG Rajampet Map + Pins + Heatmap + Moving Trucks)
+    // =========================================================================
+    function renderMap() {
+      const userX = 185, userY = 148; // Rajampet center
+      let visiblePins = MAP_PINS.filter(p => state.mapFilter === "all" || p.type === state.mapFilter);
+      if (state.sortNearest) {
+        visiblePins = [...visiblePins].sort((a, b) => a.distance - b.distance);
+      }
+      const selectedPin = MAP_PINS.find(p => p.id === state.selectedPinId) || visiblePins[0] || MAP_PINS[0];
+
+      const pinColors = {
+        food: "#ff8f1f",
+        medicine: "#10b981",
+        water: "#38bdf8",
+        camp: "#e53935"
+      };
+      const pinEmoji = { food: "📦", medicine: "🏥", water: "💧", camp: "⛺" };
+
+      return `
+        <div class="screen-enter space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h1 class="text-base font-extrabold text-white">🗺️ ${t("mapTitle")}</h1>
+          </div>
+
+          <!-- Filter Pills -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+            ${[
+              ["all", t("filterAll")],
+              ["food", "🍚 " + t("filterFood")],
+              ["medicine", "💊 " + t("filterMedicine")],
+              ["water", "💧 " + t("filterWater")],
+              ["camp", "⛺ " + t("filterCamps")]
+            ].map(([k, lbl]) => `
+              <button onclick="state.mapFilter='${k}'; render();"
+                class="shrink-0 px-3 py-2 rounded-xl text-xs font-extrabold border min-h-[42px] ${state.mapFilter === k ? "bg-[#ff8f1f] text-[#071a33] border-[#ff8f1f]" : "bg-[#0d264a] text-slate-200 border-[#285391]"}">
+                ${lbl}
+              </button>
+            `).join("")}
+          </div>
+
+          <!-- Map Controls -->
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="state.sortNearest=!state.sortNearest; render();"
+              class="min-h-[44px] px-3 rounded-xl text-xs font-bold border ${state.sortNearest ? "bg-emerald-500 text-[#041021] border-emerald-300" : "bg-[#0d264a] text-slate-200 border-[#285391]"}">
+              📍 ${t("nearestSort")} ${state.sortNearest ? "✓" : ""}
+            </button>
+            <button onclick="state.showHeatmap=!state.showHeatmap; render();"
+              class="min-h-[44px] px-3 rounded-xl text-xs font-bold border ${state.showHeatmap ? "bg-red-500/30 text-red-200 border-red-400" : "bg-[#0d264a] text-slate-200 border-[#285391]"}">
+              🌊 ${t("heatmapToggle")} ${state.showHeatmap ? "ON" : "OFF"}
+            </button>
+          </div>
+
+          <!-- Custom SVG Map of Rajampet, Annamayya District -->
+          <section class="card-surface p-2">
+            <svg viewBox="0 0 340 260" class="w-full rounded-xl bg-[#041021] border border-[#1d4175]" role="img" aria-label="Rajampet Flood Relief SVG Map">
+              <defs>
+                <radialGradient id="floodHeat1" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#e53935" stop-opacity="0.65"/>
+                  <stop offset="100%" stop-color="#e53935" stop-opacity="0"/>
+                </radialGradient>
+                <radialGradient id="floodHeat2" cx="50%" cy="50%" r="50%">
+                  <stop offset="0%" stop-color="#ff8f1f" stop-opacity="0.55"/>
+                  <stop offset="100%" stop-color="#ff8f1f" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+
+              <!-- Background grid -->
+              <g stroke="#0e274a" stroke-width="1">
+                <line x1="0" y1="65" x2="340" y2="65"/>
+                <line x1="0" y1="130" x2="340" y2="130"/>
+                <line x1="0" y1="195" x2="340" y2="195"/>
+                <line x1="85" y1="0" x2="85" y2="260"/>
+                <line x1="170" y1="0" x2="170" y2="260"/>
+                <line x1="255" y1="0" x2="255" y2="260"/>
+              </g>
+
+              <!-- Flood-Risk Heatmap Layer -->
+              ${state.showHeatmap ? `
+                <circle cx="118" cy="112" r="56" fill="url(#floodHeat1)"/>
+                <circle cx="248" cy="115" r="44" fill="url(#floodHeat2)"/>
+                <circle cx="115" cy="175" r="38" fill="url(#floodHeat2)"/>
+              ` : ""}
+
+              <!-- Cheyyeru River -->
+              <path d="M 10 115 Q 95 92 165 122 T 330 98" fill="none" stroke="#0284c7" stroke-width="14" stroke-linecap="round" opacity="0.75"/>
+              <path d="M 10 115 Q 95 92 165 122 T 330 98" fill="none" stroke="#7dd3fc" stroke-width="2.5" class="river-animate"/>
+              <text x="15" y="102" fill="#7dd3fc" font-size="8.5" font-weight="bold">CHEYYERU RIVER</text>
+
+              <!-- Roads & Highways -->
+              <path d="M 40 20 L 185 148 L 285 245" fill="none" stroke="#334155" stroke-width="5"/>
+              <path d="M 185 148 L 58 215" fill="none" stroke="#475569" stroke-width="4"/>
+              <path d="M 185 148 L 295 66" fill="none" stroke="#475569" stroke-width="4"/>
+              <text x="200" y="190" fill="#94a3b8" font-size="7.5">NH-716</text>
+              <text x="58" y="198" fill="#94a3b8" font-size="7.5">Pulivendla Rd</text>
+
+              <!-- Flooded / Blocked Bridges -->
+              <g>
+                <circle cx="118" cy="108" r="7" fill="#e53935" stroke="#fff" stroke-width="1.5"/>
+                <text x="114.5" y="111" fill="#fff" font-size="9" font-weight="bold">✕</text>
+                <text x="72" y="128" fill="#fca5a5" font-size="7.5" font-weight="bold">Nandalur Bridge Blocked</text>
+              </g>
+              <g>
+                <circle cx="248" cy="116" r="6" fill="#ff8f1f" stroke="#fff" stroke-width="1.2"/>
+                <text x="245" y="119" fill="#071a33" font-size="8" font-weight="bold">!</text>
+              </g>
+
+              <!-- Village Labels -->
+              ${VILLAGES.map(v => `
+                <text x="${v.x}" y="${v.y - 10}" text-anchor="middle" fill="#cbd5e1" font-size="8" font-weight="bold">${v.en}</text>
+              `).join("")}
+
+              <!-- User GPS Marker -->
+              <circle cx="${userX}" cy="${userY}" r="7" fill="#3b82f6" stroke="#ffffff" stroke-width="2"/>
+              <text x="${userX + 9}" y="${userY + 3}" fill="#93c5fd" font-size="7.5" font-weight="bold">YOU</text>
+
+              <!-- Map Pins -->
+              ${visiblePins.map(p => {
+                const isSel = selectedPin && selectedPin.id === p.id;
+                return `
+                  <g onclick="state.selectedPinId='${p.id}'; render();" style="cursor:pointer;">
+                    ${isSel ? `<circle cx="${p.x}" cy="${p.y}" r="16" fill="none" stroke="#ff8f1f" stroke-width="2"/>` : ""}
+                    <circle cx="${p.x}" cy="${p.y}" r="11" fill="${pinColors[p.type]}" stroke="#ffffff" stroke-width="1.5"/>
+                    <text x="${p.x}" y="${p.y + 3.5}" text-anchor="middle" font-size="10">${pinEmoji[p.type]}</text>
+                  </g>
+                `;
+              }).join("")}
+
+              <!-- Live Moving Trucks -->
+              ${state.trucks.map(tr => `
+                <g transform="translate(${tr.x.toFixed(1)}, ${tr.y.toFixed(1)})">
+                  <rect x="-13" y="-9" width="26" height="16" rx="4" fill="#071a33" stroke="#fde047" stroke-width="1.5"/>
+                  <text x="0" y="2" text-anchor="middle" fill="#fde047" font-size="8" font-weight="bold">🚚${tr.id.replace("T-","")}</text>
+                </g>
+              `).join("")}
+            </svg>
+            <div class="flex items-center justify-between text-[11px] text-slate-300 px-1 pt-2">
+              <span>🚚 ${t("liveTrucksLabel")}: 3</span>
+              <span>🔴 Blocked • 🟠 Godown • 🟢 Med • 🔵 Water</span>
+            </div>
+          </section>
+
+          <!-- Selected Pin Detail Card -->
+          ${selectedPin ? `
+            <section class="card-surface p-3.5 border-[#ff8f1f] space-y-2.5">
+              <div class="flex items-start justify-between gap-2">
+                <div>
+                  <span class="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-[#143566] text-amber-300">${selectedPin.category}</span>
+                  <h2 class="text-base font-extrabold text-white mt-1">${tx(selectedPin.name)}</h2>
+                </div>
+                <span class="text-xs font-extrabold text-sky-300 shrink-0">${selectedPin.distance} ${t("distanceAway")}</span>
+              </div>
+              <div class="text-xs text-slate-200">📦 ${tx(selectedPin.stock)}</div>
+              <div class="flex items-center gap-2 flex-wrap text-xs">
+                <span class="px-2 py-1 rounded-lg font-bold ${selectedPin.status.includes("24x7") ? "bg-emerald-500/20 text-emerald-300" : "bg-amber-500/20 text-amber-300"}">
+                  🕒 ${selectedPin.status}
+                </span>
+                ${selectedPin.capacity ? `
+                  <span class="px-2 py-1 rounded-lg bg-sky-500/20 text-sky-200 font-bold">
+                    🛏️ ${t("bedsLabel")} ${selectedPin.capacity.used}/${selectedPin.capacity.total}
+                  </span>
+                ` : ""}
+              </div>
+              <div class="grid grid-cols-2 gap-2 pt-1">
+                <button onclick="state.selectedSupplyId='${selectedPin.itemMatch}'; navigate('help');" class="btn-56 bg-[#e53935] text-white text-xs px-2">
+                  📦 <span>${t("requestFromHere")}</span>
+                </button>
+                <button onclick="navigate('route')" class="btn-56 bg-[#ff8f1f] text-[#071a33] text-xs px-2">
+                  🛣️ <span>${t("navigateSafe")}</span>
+                </button>
+              </div>
+            </section>
+          ` : ""}
+
+          <!-- Pin Directory List -->
+          <section class="space-y-2">
+            ${visiblePins.map(p => `
+              <button onclick="state.selectedPinId='${p.id}'; render();"
+                class="w-full text-left card-surface p-3 flex items-center justify-between gap-2 ${selectedPin && selectedPin.id === p.id ? "border-[#ff8f1f]" : ""}">
+                <div class="min-w-0">
+                  <div class="text-xs font-extrabold text-white truncate">${pinEmoji[p.type]} ${tx(p.name)}</div>
+                  <div class="text-[11px] text-slate-300 truncate">${tx(p.stock)}</div>
+                </div>
+                <div class="text-right shrink-0">
+                  <div class="text-xs font-black text-sky-300">${p.distance} km</div>
+                  ${p.capacity ? `<div class="text-[10px] text-amber-300 font-bold">${t("bedsLabel")} ${p.capacity.used}/${p.capacity.total}</div>` : ""}
+                </div>
+              </button>
+            `).join("")}
+          </section>
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // SCREEN 4: SAFE ROUTE FINDER
+    // =========================================================================
+    function renderSafeRoute() {
+      const key = `${state.routeFrom}->${state.routeTo}`;
+      const route = ROUTE_DATA[key] || ROUTE_DATA["FCI Godown->Nandalur"];
+      const isRerouted = !!state.reroutedRoutes[key];
+      const activeSafePath = isRerouted ? route.altPath : route.safePath;
+      const activeTime = isRerouted ? route.altTime : route.safeTime;
+      const activeDist = isRerouted ? route.altDist : route.safeDist;
+      const activeDepth = isRerouted ? route.altDepth : route.safeDepth;
+      const activeWhy = isRerouted ? route.altWhy : route.why;
+
+      return `
+        <div class="screen-enter space-y-4">
+          <h1 class="text-lg font-extrabold text-white">🛣️ ${t("routeTitle")}</h1>
+
+          <!-- From / To Selectors -->
+          <section class="card-surface p-3.5 space-y-2.5">
+            <div class="grid grid-cols-2 gap-2">
+              <div>
+                <label class="text-[11px] font-bold text-slate-300 block mb-1">${t("fromLabel")}</label>
+                <select onchange="state.routeFrom=this.value; syncValidRoute(); render();" class="w-full min-h-[48px] px-2 rounded-xl bg-[#041021] border border-[#2a5492] text-xs text-white font-bold">
+                  <option value="FCI Godown" ${state.routeFrom === "FCI Godown" ? "selected" : ""}>FCI Godown</option>
+                  <option value="Area Hospital" ${state.routeFrom === "Area Hospital" ? "selected" : ""}>Area Hospital</option>
+                </select>
+              </div>
+              <div>
+                <label class="text-[11px] font-bold text-slate-300 block mb-1">${t("toLabel")}</label>
+                <select onchange="state.routeTo=this.value; syncValidRoute(); render();" class="w-full min-h-[48px] px-2 rounded-xl bg-[#041021] border border-[#2a5492] text-xs text-white font-bold">
+                  <option value="Nandalur" ${state.routeTo === "Nandalur" ? "selected" : ""}>Nandalur</option>
+                  <option value="Penagalur" ${state.routeTo === "Penagalur" ? "selected" : ""}>Penagalur</option>
+                  <option value="Sambepalle" ${state.routeTo === "Sambepalle" ? "selected" : ""}>Sambepalle</option>
+                  <option value="Pulivendla Road" ${state.routeTo === "Pulivendla Road" ? "selected" : ""}>Pulivendla Road</option>
+                </select>
+              </div>
+            </div>
+          </section>
+
+          <!-- Custom SVG Route Map -->
+          <section class="card-surface p-2.5 space-y-2">
+            <svg viewBox="0 0 340 240" class="w-full rounded-xl bg-[#041021] border border-[#1d4175]" role="img" aria-label="Safe vs Danger Route Map">
+              <!-- Cheyyeru River -->
+              <path d="M 10 115 Q 95 92 165 122 T 330 98" fill="none" stroke="#0369a1" stroke-width="12" opacity="0.7"/>
+              <path d="M 10 115 Q 95 92 165 122 T 330 98" fill="none" stroke="#7dd3fc" stroke-width="2" class="river-animate"/>
+
+              <!-- Red Danger Route -->
+              <path d="${route.dangerPath}" fill="none" stroke="#e53935" stroke-width="4" stroke-dasharray="6 4"/>
+              <!-- Green Safe Route -->
+              <path d="${activeSafePath}" fill="none" stroke="#10b981" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+              <path d="${activeSafePath}" fill="none" stroke="#a7f3d0" stroke-width="2" class="route-flow"/>
+
+              <!-- Origin Hub -->
+              <circle cx="${state.routeFrom === "Area Hospital" ? 205 : 162}" cy="${state.routeFrom === "Area Hospital" ? 132 : 165}" r="9" fill="#ff8f1f" stroke="#fff" stroke-width="2"/>
+              <text x="${state.routeFrom === "Area Hospital" ? 205 : 162}" y="${state.routeFrom === "Area Hospital" ? 152 : 185}" text-anchor="middle" fill="#fde047" font-size="8.5" font-weight="bold">${state.routeFrom}</text>
+
+              <!-- Destination Village -->
+              ${(() => {
+                const v = VILLAGES.find(x => x.id === state.routeTo) || VILLAGES[0];
+                return `
+                  <circle cx="${v.x}" cy="${v.y}" r="9" fill="#10b981" stroke="#fff" stroke-width="2"/>
+                  <text x="${v.x}" y="${v.y - 12}" text-anchor="middle" fill="#6ee7b7" font-size="9" font-weight="bold">${v.en}</text>
+                `;
+              })()}
+            </svg>
+            <div class="flex items-center justify-between text-xs px-1">
+              <span class="text-emerald-300 font-bold">🟢 ${t("greenSafe")}</span>
+              <span class="text-red-300 font-bold">🔴 ${t("redDanger")}</span>
+            </div>
+          </section>
+
+          <!-- Route Metrics -->
+          <section class="grid grid-cols-3 gap-2 text-center">
+            <div class="card-surface p-2.5">
+              <div class="text-[10px] text-slate-300 font-bold">${t("estTime")}</div>
+              <div class="text-base font-black text-emerald-300">${activeTime}</div>
+              <div class="text-[10px] text-red-300 line-through">${route.dangerTime}</div>
+            </div>
+            <div class="card-surface p-2.5">
+              <div class="text-[10px] text-slate-300 font-bold">${t("distance")}</div>
+              <div class="text-base font-black text-white">${activeDist}</div>
+              <div class="text-[10px] text-red-300">${route.dangerDist}</div>
+            </div>
+            <div class="card-surface p-2.5">
+              <div class="text-[10px] text-slate-300 font-bold">${t("waterDepth")}</div>
+              <div class="text-base font-black text-sky-300">${activeDepth}</div>
+              <div class="text-[10px] text-red-300">vs ${route.dangerDepth}</div>
+            </div>
+          </section>
+
+          <!-- Blocked Road Reason + Route Agent Explanation -->
+          <section class="card-surface p-3.5 space-y-2.5">
+            <div class="bg-red-950/60 border border-red-400/60 rounded-xl p-2.5 text-xs">
+              <div class="font-extrabold text-red-300">⛔ ${t("blockedReason")}:</div>
+              <div class="text-red-100 mt-0.5">${tx(route.blockedReason)}</div>
+            </div>
+            <div class="bg-emerald-950/40 border border-emerald-400/60 rounded-xl p-3 text-xs space-y-1">
+              <div class="font-extrabold text-emerald-300">🧠 ${t("whyRouteTitle")}</div>
+              <div class="text-slate-100 leading-relaxed">${tx(activeWhy)}</div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2 pt-1">
+              <button onclick="simulateRoadClosure('${key}')" class="btn-56 bg-[#e53935] text-white text-xs px-2">
+                🚧 <span>${t("simClosureBtn")}</span>
+              </button>
+              <button onclick="resetRoadClosure('${key}')" class="btn-56 bg-[#143566] border border-[#2d5da3] text-slate-200 text-xs px-2">
+                🔄 <span>${t("resetRoadsBtn")}</span>
+              </button>
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function syncValidRoute() {
+      const k = `${state.routeFrom}->${state.routeTo}`;
+      if (!ROUTE_DATA[k]) {
+        if (state.routeFrom === "Area Hospital") state.routeTo = "Pulivendla Road";
+        else if (state.routeTo === "Pulivendla Road") state.routeFrom = "Area Hospital";
+      }
+    }
+
+    function simulateRoadClosure(key) {
+      state.reroutedRoutes[key] = true;
+      state.auditLog.unshift({
+        time: currentTimeStr(),
+        actor: "Route Agent",
+        action: `Auto-rerouted ${key} after new road closure report`
+      });
+      showToast(state.lang === "te"
+        ? "🚧 కొత్త రోడ్డు మూసివేత! రూట్ ఏజెంట్ ఆటోమేటిక్‌గా సురక్షిత దారిని మార్చింది."
+        : "🚧 New Road Closure Detected! Route Agent auto-rerouted safely.", "warn");
+      render();
+    }
+
+    function resetRoadClosure(key) {
+      delete state.reroutedRoutes[key];
+      render();
+    }
+
+    // =========================================================================
+    // SCREEN 5: AI SWARM (4 Agents + Log + Confidence + Approvals)
+    // =========================================================================
+    function renderAiSwarm() {
+      return `
+        <div class="screen-enter space-y-4">
+          <div>
+            <h1 class="text-lg font-extrabold text-white">🤖 ${t("swarmTitle")}</h1>
+            <p class="text-xs text-slate-300 mt-0.5">${t("swarmSub")}</p>
+          </div>
+
+          <!-- 4-Agent Animated Pipeline -->
+          <section class="card-surface p-3.5 space-y-3">
+            <div class="grid grid-cols-2 gap-2.5">
+              ${state.agents.map((ag, idx) => {
+                const isActive = state.activeSwarmStep === idx;
+                return `
+                  <div class="p-3 rounded-xl bg-[#041021] border ${isActive ? "border-[#ff8f1f] agent-active" : "border-[#1e447a]"} space-y-1.5">
+                    <div class="flex items-center justify-between">
+                      <span class="text-2xl">${ag.icon}</span>
+                      <span class="text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/40">
+                        ${t("confidence")}: ${ag.confidence}%
+                      </span>
+                    </div>
+                    <div class="text-xs font-extrabold text-white">${tx(ag.name)}</div>
+                    <div class="text-[11px] text-slate-300 leading-snug">${tx(ag.status)}</div>
+                  </div>
+                `;
+              }).join("")}
+            </div>
+            <div class="text-center text-[11px] font-bold text-amber-300">
+              🌦️ Weather → 📦 Supply → 🛣️ Route → 🚚 Delivery
+            </div>
+            <button onclick="runSwarmCycle()" class="btn-56 w-full bg-[#ff8f1f] text-[#071a33] text-sm">
+              ⚡ <span>${t("runSwarmBtn")}</span>
+            </button>
+          </section>
+
+          <!-- Human-in-the-Loop Approvals -->
+          <section class="card-surface p-3.5 space-y-2.5">
+            <h2 class="text-sm font-extrabold text-red-300">⚠️ ${t("needsApproval")}</h2>
+            ${state.approvals.map(ap => `
+              <div class="bg-[#041021] border ${ap.status === "pending" ? "border-red-400/70" : "border-[#1e447a]"} rounded-xl p-3 space-y-2">
+                <div class="flex items-center justify-between">
+                  <span class="text-[10px] font-black px-2 py-0.5 rounded bg-red-500/20 text-red-300 border border-red-400/50">${ap.agent} • ${ap.risk}</span>
+                  ${ap.status !== "pending" ? `
+                    <span class="text-[10px] font-extrabold px-2 py-0.5 rounded ${ap.status === "approved" ? "bg-emerald-500 text-[#041021]" : "bg-slate-600 text-white"}">
+                      ${ap.status === "approved" ? t("approvedTag") : t("rejectedTag")}
+                    </span>
+                  ` : ""}
+                </div>
+                <div class="text-xs font-extrabold text-white">${tx(ap.title)}</div>
+                <div class="text-[11px] text-slate-300">${tx(ap.detail)}</div>
+                ${ap.status === "pending" ? `
+                  <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button onclick="handleApproval('${ap.id}', 'approved')" class="btn-56 bg-emerald-500 text-[#041021] text-xs">
+                      ✅ <span>${t("approveBtn")}</span>
+                    </button>
+                    <button onclick="handleApproval('${ap.id}', 'rejected')" class="btn-56 bg-[#e53935] text-white text-xs">
+                      ✕ <span>${t("rejectBtn")}</span>
+                    </button>
+                  </div>
+                ` : ""}
+              </div>
+            `).join("")}
+          </section>
+
+          <!-- Visible Inter-Agent Message Log -->
+          <section class="card-surface p-3.5 space-y-2.5">
+            <h2 class="text-sm font-extrabold text-white">📜 ${t("swarmLogTitle")}</h2>
+            <div class="space-y-2 max-h-64 overflow-y-auto pr-1">
+              ${state.swarmLogs.map(l => `
+                <div class="bg-[#041021] border border-[#1d4175] rounded-xl p-2.5 text-xs">
+                  <div class="flex items-center justify-between text-[10px] font-bold text-amber-300">
+                    <span>${l.from} → ${l.to}</span>
+                    <span class="text-slate-400">${l.time}</span>
+                  </div>
+                  <div class="text-slate-200 mt-1 leading-snug">${tx(l.msg)}</div>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function runSwarmCycle() {
+      const tStr = currentTimeStr();
+      state.activeSwarmStep = (state.activeSwarmStep + 1) % 4;
+      state.swarmLogs.unshift(
+        { time: tStr, from: "Weather Agent", to: "Supply Agent", msg: { en: "Rain pulse 52mm/hr over Penagalur basin. Pre-stage 30 ORS & 20 Food kits.", te: "పెనగలూరులో 52మి.మీ/గం వర్షం. 30 ORS + 20 ఆహార కిట్లు సిద్ధం చేయండి." } },
+        { time: tStr, from: "Delivery Agent", to: "Official Queue", msg: { en: "Truck T-01 ETA to Nandalur updated to 11 mins via NH-716 Flyover.", te: "NH-716 ఫ్లైఓవర్ ద్వారా ట్రక్ T-01 11 నిమిషాల్లో నందలూరు చేరుతుంది." } }
+      );
+      state.auditLog.unshift({ time: tStr, actor: "AI Swarm", action: "Executed fresh 4-agent coordination cycle" });
+      showToast(state.lang === "te" ? "⚡ AI బృందం కొత్త నిర్ణయాలు తీసుకుంది!" : "⚡ AI Swarm completed new coordination cycle!", "success");
+      render();
+    }
+
+    function handleApproval(id, decision) {
+      const item = state.approvals.find(a => a.id === id);
+      if (!item) return;
+      item.status = decision;
+      state.auditLog.unshift({
+        time: currentTimeStr(),
+        actor: "District Official",
+        action: `${decision.toUpperCase()} ${item.id}: ${item.title.en}`
+      });
+      showToast(decision === "approved" ? "✅ High-risk action approved & dispatched." : "❌ High-risk action rejected; agents re-planning.", decision === "approved" ? "success" : "warn");
+      render();
+    }
+
+    // =========================================================================
+    // SCREEN 6: AI CHAT ASSISTANT ("Raksha AI")
+    // =========================================================================
+    function renderChat() {
+      return `
+        <div class="screen-enter space-y-3">
+          <div class="card-surface p-3 flex items-center justify-between gap-2">
+            <div>
+              <h1 class="text-base font-extrabold text-white flex items-center gap-1.5">🤖 ${t("chatTitle")}</h1>
+              <p class="text-[11px] text-slate-300">${t("chatSub")}</p>
+            </div>
+            <button onclick="call112()" class="shrink-0 bg-[#e53935] text-white text-xs font-extrabold px-3 py-2 rounded-xl min-h-[42px]">📞 112</button>
+          </div>
+
+          <!-- Suggestion Chips -->
+          <div class="flex items-center gap-1.5 overflow-x-auto no-scrollbar pb-1">
+            ${I18N[state.lang].chatChips.map(ch => `
+              <button onclick="sendQuickChip('${ch.replace(/'/g, "\\'")}')"
+                class="shrink-0 px-3 py-2 rounded-full bg-[#143566] border border-[#2c599d] text-xs font-bold text-amber-200 hover:border-[#ff8f1f]">
+                ${escapeHtml(ch)}
+              </button>
+            `).join("")}
+          </div>
+
+          <!-- Chat History -->
+          <section id="chat-history" class="card-surface p-3 space-y-3 max-h-[420px] overflow-y-auto">
+            ${state.chatMessages.map((m, idx) => `
+              <div class="flex ${m.sender === "user" ? "justify-end" : "justify-start"}">
+                <div class="max-w-[90%] rounded-2xl p-3 text-xs space-y-2 ${m.sender === "user" ? "bg-[#ff8f1f] text-[#071a33] font-bold" : "bg-[#041021] border border-[#244c85] text-slate-100"}">
+                  <div class="leading-relaxed whitespace-pre-line">${escapeHtml(tx(m.text))}</div>
+                  ${m.sender === "bot" ? `
+                    <div class="flex items-center gap-1.5 flex-wrap pt-1">
+                      <button onclick="readAlertAloud(tx(state.chatMessages[${idx}].text))" class="px-2.5 py-1.5 rounded-lg bg-[#143566] text-sky-200 text-[11px] font-bold">
+                        🔊 ${t("readAloud")}
+                      </button>
+                      ${(m.actions || []).map(act => `
+                        <button onclick="${act.fn}" class="px-2.5 py-1.5 rounded-lg font-extrabold text-[11px] ${act.cls}">
+                          ${tx(act.label)}
+                        </button>
+                      `).join("")}
+                    </div>
+                  ` : ""}
+                </div>
+              </div>
+            `).join("")}
+          </section>
+
+          <!-- Input Bar -->
+          <div class="flex items-center gap-2">
+            <button onclick="startVoiceInput('chat')" class="btn-56 w-14 shrink-0 bg-[#ff8f1f] text-[#071a33] text-xl" title="Voice Input">🎤</button>
+            <input id="chat-input" type="text" placeholder="${t("chatPlaceholder")}"
+              onkeydown="if(event.key==='Enter') sendChatMessage();"
+              class="flex-1 min-h-[56px] px-3 rounded-xl bg-[#041021] border border-[#2a5492] text-sm text-white placeholder-slate-400 focus:outline-none focus:border-[#ff8f1f]" />
+            <button onclick="sendChatMessage()" class="btn-56 px-4 bg-[#e53935] text-white text-sm shrink-0">${t("sendBtn")}</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function sendQuickChip(txt) {
+      const inp = document.getElementById("chat-input");
+      if (inp) inp.value = txt;
+      sendChatMessage();
+    }
+
+    function sendChatMessage() {
+      const inp = document.getElementById("chat-input");
+      const raw = (inp ? inp.value : "").trim();
+      if (!raw) {
+        showToast(state.lang === "te" ? "దయచేసి సందేశం టైప్ చేయండి." : "Please type or speak a question.", "warn");
+        return;
+      }
+      state.chatMessages.push({ sender: "user", text: raw });
+      if (inp) inp.value = "";
+
+      const reply = generateRakshaAiReply(raw);
+      state.chatMessages.push(reply);
+      render();
+      const box = document.getElementById("chat-history");
+      if (box) box.scrollTop = box.scrollHeight;
+    }
+
+    function generateRakshaAiReply(input) {
+      const q = input.toLowerCase();
+
+      // First-aid: Snake bite (English + Telugu + Romanised)
+      if (q.includes("snake") || q.includes("pamu") || q.includes("పాము")) {
+        return {
+          sender: "bot",
+          text: {
+            en: "🐍 SNAKE BITE FIRST AID:\n1. Keep the person calm & still (movement spreads venom).\n2. Keep bitten limb below heart level; remove rings/bangles.\n3. DO NOT cut, suck wound, or tie tight tourniquet.\n4. Rush to Area Hospital Rajampet (0.9 km) — 18 Anti-venom vials in stock.",
+            te: "🐍 పాము కాటు ప్రథమ చికిత్స:\n1. బాధితుడిని కదలకుండా ప్రశాంతంగా ఉంచండి.\n2. కరిచిన భాగాన్ని గుండె కంటే తక్కువ ఎత్తులో ఉంచండి; ఉంగరాలు/గాజులు తీయండి.\n3. గాయాన్ని కోయకండి, నోటితో పీల్చకండి, గట్టి తాడు కట్టకండి.\n4. వెంటనే ఏరియా ఆసుపత్రి (0.9 కి.మీ) కు వెళ్ళండి — 18 యాంటీ-వెనం ఇంజెక్షన్లు సిద్ధంగా ఉన్నాయి."
+          },
+          actions: [
+            { label: { en: "📦 Request Med", te: "📦 మందు కోరు" }, fn: "state.selectedSupplyId='Medicine'; navigate('help');", cls: "bg-emerald-500 text-[#041021]" },
+            { label: { en: "🗺️ Show Hospital", te: "🗺️ ఆసుపత్రి చూడు" }, fn: "state.selectedPinId='hospital'; navigate('map');", cls: "bg-sky-400 text-[#041021]" },
+            { label: { en: "📞 Call 112", te: "📞 112 కాల్" }, fn: "call112()", cls: "bg-[#e53935] text-white" }
+          ]
+        };
+      }
+
+      // First-aid: Electric shock
+      if (q.includes("electric") || q.includes("shock") || q.includes("current") || q.includes("కరెంట్") || q.includes("విద్యుత్")) {
+        return {
+          sender: "bot",
+          text: {
+            en: "⚡ ELECTRIC SHOCK SAFETY:\n1. NEVER touch the person or floodwater with bare hands.\n2. Switch off main MCB/power or push wire away using a DRY wooden stick or plastic pipe.\n3. Stand on dry wood/rubber before helping.\n4. Check breathing & call 112 immediately.\nNearest Emergency Team: Area Hospital (0.9 km, 195 Med Kits).",
+            te: "⚡ కరెంట్ షాక్ జాగ్రత్తలు:\n1. బాధితుడిని లేదా నీటిని నేరుగా చేతులతో తాకకండి.\n2. మెయిన్ స్విచ్ ఆపండి లేదా పొడి కర్ర/ప్లాస్టిక్ పైపుతో తీగను పక్కకు తొలగించండి.\n3. పొడి చెప్పులు లేదా చెక్కపై నిలబడండి.\n4. శ్వాస చూసి వెంటనే 112 కు కాల్ చేయండి.\nదగ్గరి కేంద్రం: ఏరియా ఆసుపత్రి (0.9 కి.మీ, 195 కిట్లు)."
+          },
+          actions: [
+            { label: { en: "📦 Request Med", te: "📦 మందు కోరు" }, fn: "state.selectedSupplyId='Medicine'; navigate('help');", cls: "bg-emerald-500 text-[#041021]" },
+            { label: { en: "🗺️ Area Hospital", te: "🗺️ ఆసుపత్రి మ్యాప్" }, fn: "state.selectedPinId='hospital'; navigate('map');", cls: "bg-sky-400 text-[#041021]" },
+            { label: { en: "📞 Call 112", te: "📞 112 కాల్" }, fn: "call112()", cls: "bg-[#e53935] text-white" }
+          ]
+        };
+      }
+
+      // Baby Food / Infant Milk query
+      if (q.includes("baby") || q.includes("milk") || q.includes("infant") || q.includes("పిల్లల") || q.includes("పాలు")) {
+        return {
+          sender: "bot",
+          text: {
+            en: "🍼 Nearest Baby Food & Formula: Area Hospital, Rajampet (0.9 km away, Open 24x7).\nLive Stock: 74 Baby Food & Milk packs ready.",
+            te: "🍼 దగ్గరలోని శిశు ఆహారం & పాల పొడి: ఏరియా ఆసుపత్రి, రాజంపేట (0.9 కి.మీ).\nనిల్వ: 74 ప్యాకెట్లు సిద్ధంగా ఉన్నాయి."
+          },
+          actions: [
+            { label: { en: "📦 Request Baby Food", te: "📦 పిల్లల ఆహారం కోరు" }, fn: "state.selectedSupplyId='BabyFood'; navigate('help');", cls: "bg-emerald-500 text-[#041021]" },
+            { label: { en: "🗺️ Show on Map", te: "🗺️ మ్యాప్ చూడు" }, fn: "state.selectedPinId='hospital'; navigate('map');", cls: "bg-sky-400 text-[#041021]" },
+            { label: { en: "📞 Call 112", te: "📞 112 కాల్" }, fn: "call112()", cls: "bg-[#e53935] text-white" }
+          ]
+        };
+      }
+
+      // First-aid: Waterborne disease / cholera / diarrhea
+      if (q.includes("disease") || q.includes("waterborne") || q.includes("cholera") || q.includes("diarrhea") || q.includes("కలుషిత") || q.includes("వాంతులు") || q.includes("విరేచనాలు")) {
+        return {
+          sender: "bot",
+          text: {
+            en: "💧 WATERBORNE DISEASE PREVENTION:\n1. Boil floodwater for at least 3 minutes or use chlorine tablets before drinking.\n2. Give ORS immediately for diarrhea/vomiting.\n3. Avoid wet/spoiled street food; wash hands with soap.\n4. Nearest ORS Stock: Jan Aushadhi Bazaar (1.5 km • 420 packs).",
+            te: "💧 కలుషిత నీటి వ్యాధుల నివారణ:\n1. నీటిని కనీసం 3 నిమిషాలు మరిగించి లేదా క్లోరిన్ మాత్రలు వేసి తాగండి.\n2. వాంతులు/విరేచనాలు ఉంటే వెంటనే ORS ఇవ్వండి.\n3. తడిసిన ఆహారం తినకండి.\n4. దగ్గరలోని ORS స్టాక్: జన ఔషధి బజార్ (1.5 కి.మీ • 420 ప్యాకెట్లు)."
+          },
+          actions: [
+            { label: { en: "📦 Request ORS", te: "📦 ORS కోరు" }, fn: "state.selectedSupplyId='Water'; navigate('help');", cls: "bg-emerald-500 text-[#041021]" },
+            { label: { en: "🗺️ Show on Map", te: "🗺️ మ్యాప్ చూడు" }, fn: "state.selectedPinId='jan_aushadhi'; navigate('map');", cls: "bg-sky-400 text-[#041021]" },
+            { label: { en: "📞 Call 112", te: "📞 112 కాల్" }, fn: "call112()", cls: "bg-[#e53935] text-white" }
+          ]
+        };
+      }
+
+      // Medicine query (EN / TE / Romanised)
+      if (q.includes("med") || q.includes("mandulu") || q.includes("tablet") || q.includes("మందు")) {
+        return {
+          sender: "bot",
+          text: {
+            en: "💊 Nearest Medicine Source: Area Hospital, Rajampet (0.9 km away, Open 24x7).\nLive Stock: 195 Emergency Med Kits, 74 Baby Formula, 18 Anti-venom vials.",
+            te: "💊 దగ్గరలోని మందుల కేంద్రం: ఏరియా ఆసుపత్రి, రాజంపేట (0.9 కి.మీ, 24x7 తెరిచి ఉంది).\nనిల్వ: 195 మందుల కిట్లు, 74 శిశు ఆహారం, 18 యాంటీ-వెనం."
+          },
+          actions: [
+            { label: { en: "📦 Request Now", te: "📦 ఇప్పుడే కోరండి" }, fn: "state.selectedSupplyId='Medicine'; navigate('help');", cls: "bg-emerald-500 text-[#041021]" },
+            { label: { en: "🗺️ Show on Map", te: "🗺️ మ్యాప్‌లో చూడు" }, fn: "state.selectedPinId='hospital'; navigate('map');", cls: "bg-sky-400 text-[#041021]" },
+            { label: { en: "📞 Call 112", te: "📞 112 కాల్" }, fn: "call112()", cls: "bg-[#e53935] text-white" }
+          ]
+        };
+      }
+
+      // Water query
+      if (q.includes("water") || q.includes("neellu") || q.includes("neeru") || q.includes("నీళ్ళు") || q.includes("నీరు")) {
+        return {
+          sender: "bot",
+          text: {
+            en: "💧 Nearest Drinking Water Hub: FCI Godown Rajampet (1.2 km) & Mandal Water Tank (2.1 km).\nLive Stock: 620 purified 20L cans + 2,000 chlorine tablets.",
+            te: "💧 దగ్గరలోని తాగునీటి కేంద్రం: FCI గోడౌన్ రాజంపేట (1.2 కి.మీ).\nనిల్వ: 620 శుద్ధమైన 20L నీటి క్యాన్లు + 2,000 క్లోరిన్ మాత్రలు."
+          },
+          actions: [
+            { label: { en: "📦 Request Water", te: "📦 నీరు కోరండి" }, fn: "state.selectedSupplyId='Water'; navigate('help');", cls: "bg-emerald-500 text-[#041021]" },
+            { label: { en: "🗺️ Show on Map", te: "🗺️ మ్యాప్‌లో చూడు" }, fn: "state.selectedPinId='water_point'; navigate('map');", cls: "bg-sky-400 text-[#041021]" },
+            { label: { en: "📞 Call 112", te: "📞 112 కాల్" }, fn: "call112()", cls: "bg-[#e53935] text-white" }
+          ]
+        };
+      }
+
+      // Food / Baby food / Camp / Default helpful response
+      return {
+        sender: "bot",
+        text: {
+          en: "🍚 Nearest Food & Shelter: FCI Godown (1.2 km, 840 Food Kits) & ZP High School Relief Camp (1.8 km, 80 free beds).\nAsk me about Medicine, Water, Snake bite, Electric shock, or Waterborne safety!",
+          te: "🍚 దగ్గరలోని ఆహారం & శిబిరం: FCI గోడౌన్ (1.2 కి.మీ, 840 ఆహార కిట్లు) మరియు ZP హైస్కూల్ శిబిరం (1.8 కి.మీ, 80 పడకలు ఖాళీ).\nమందులు, నీరు, పాము కాటు లేదా కరెంట్ షాక్ గురించి కూడా అడగండి!"
+        },
+        actions: [
+          { label: { en: "📦 Request Food", te: "📦 ఆహారం కోరు" }, fn: "state.selectedSupplyId='Food'; navigate('help');", cls: "bg-emerald-500 text-[#041021]" },
+          { label: { en: "🗺️ Show Camp", te: "🗺️ శిబిరం చూడు" }, fn: "state.selectedPinId='camp_zp'; navigate('map');", cls: "bg-sky-400 text-[#041021]" },
+          { label: { en: "📞 Call 112", te: "📞 112 కాల్" }, fn: "call112()", cls: "bg-[#e53935] text-white" }
+        ]
+      };
+    }
+
+    // =========================================================================
+    // SCREEN 7: VOLUNTEER AND ADMIN DASHBOARD
+    // =========================================================================
+    function renderDashboard() {
+      const total = state.requests.length;
+      const delivered = state.requests.filter(r => r.statusStep === 4).length;
+      const pending = total - delivered;
+      const activeTrucks = state.trucks.length;
+
+      const byType = {
+        Food: state.requests.filter(r => r.item === "Food").length,
+        Water: state.requests.filter(r => r.item === "Water").length,
+        BabyFood: state.requests.filter(r => r.item === "BabyFood").length,
+        Medicine: state.requests.filter(r => r.item === "Medicine").length
+      };
+      const maxType = Math.max(1, ...Object.values(byType));
+
+      const byVillage = VILLAGES.map(v => ({
+        name: v.en.replace(" Road", "").replace(" Town", ""),
+        count: state.requests.filter(r => r.village === v.id).length
+      }));
+      const maxVil = Math.max(1, ...byVillage.map(v => v.count));
+
+      const hourlyData = [
+        { hr: "07h", val: 3 },
+        { hr: "08h", val: 5 },
+        { hr: "09h", val: 8 },
+        { hr: "10h", val: total + 4 }
+      ];
+      const maxHr = Math.max(1, ...hourlyData.map(h => h.val));
+
+      return `
+        <div class="screen-enter space-y-4">
+          <div class="flex items-center justify-between gap-2">
+            <h1 class="text-base font-extrabold text-white">📊 ${t("dashTitle")}</h1>
+          </div>
+
+          <!-- Role Switcher -->
+          <div class="grid grid-cols-3 gap-1.5 bg-[#041021] p-1.5 rounded-2xl border border-[#1e447a]">
+            ${["volunteer", "ngo", "official"].map(r => `
+              <button onclick="state.role='${r}'; render();"
+                class="min-h-[44px] rounded-xl text-xs font-extrabold transition ${state.role === r ? "bg-[#ff8f1f] text-[#071a33]" : "text-slate-300 hover:bg-[#0d264a]"}">
+                ${I18N[state.lang].roles[r]}
+              </button>
+            `).join("")}
+          </div>
+
+          <!-- KPI Counters -->
+          <div class="grid grid-cols-4 gap-1.5 text-center">
+            <div class="card-surface p-2">
+              <div class="text-lg font-black text-white">${total}</div>
+              <div class="text-[10px] text-slate-300 font-bold leading-tight">${t("kpiTotal")}</div>
+            </div>
+            <div class="card-surface p-2">
+              <div class="text-lg font-black text-emerald-400">${delivered}</div>
+              <div class="text-[10px] text-slate-300 font-bold leading-tight">${t("kpiDelivered")}</div>
+            </div>
+            <div class="card-surface p-2">
+              <div class="text-lg font-black text-[#ff8f1f]">${pending}</div>
+              <div class="text-[10px] text-slate-300 font-bold leading-tight">${t("kpiPending")}</div>
+            </div>
+            <div class="card-surface p-2">
+              <div class="text-lg font-black text-sky-300">${activeTrucks}</div>
+              <div class="text-[10px] text-slate-300 font-bold leading-tight">${t("kpiTrucks")}</div>
+            </div>
+          </div>
+
+          <!-- 3 Compact Responsive Charts -->
+          <section class="card-surface p-3.5 space-y-3">
+            <div class="flex items-center justify-between">
+              <h2 class="text-xs font-extrabold text-amber-300 uppercase tracking-wide">${t("chartsTitle")}</h2>
+              <button onclick="exportCsvReport()" class="px-3 py-1.5 rounded-lg bg-emerald-500 text-[#041021] text-[11px] font-extrabold">
+                ⬇️ ${t("exportCsv")}
+              </button>
+            </div>
+
+            <div class="grid grid-cols-1 gap-3">
+              <!-- Chart 1: Requests per Hour -->
+              <div class="bg-[#041021] border border-[#1d4175] rounded-xl p-2.5">
+                <div class="text-[11px] font-bold text-slate-300 mb-2">${t("chartHour")}</div>
+                <div class="flex items-end justify-around h-16 gap-2">
+                  ${hourlyData.map(h => `
+                    <div class="flex-1 flex flex-col items-center justify-end h-full">
+                      <div class="text-[9px] font-bold text-sky-300">${h.val}</div>
+                      <div class="w-full max-w-[28px] bg-gradient-to-t from-sky-500 to-cyan-300 rounded-t" style="height:${Math.round((h.val / maxHr) * 40)}px"></div>
+                      <div class="text-[9px] text-slate-400 mt-0.5">${h.hr}</div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+
+              <!-- Chart 2: By Type & Chart 3: By Village -->
+              <div class="grid grid-cols-2 gap-2">
+                <div class="bg-[#041021] border border-[#1d4175] rounded-xl p-2.5 space-y-1.5">
+                  <div class="text-[11px] font-bold text-slate-300">${t("chartType")}</div>
+                  ${Object.entries(byType).map(([k, val]) => `
+                    <div class="text-[10px]">
+                      <div class="flex justify-between text-slate-200 font-semibold"><span>${k}</span><span>${val}</span></div>
+                      <div class="h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-[#ff8f1f]" style="width:${Math.round((val / maxType) * 100)}%"></div>
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+                <div class="bg-[#041021] border border-[#1d4175] rounded-xl p-2.5 space-y-1.5">
+                  <div class="text-[11px] font-bold text-slate-300">${t("chartVillage")}</div>
+                  ${byVillage.map(v => `
+                    <div class="text-[10px]">
+                      <div class="flex justify-between text-slate-200 font-semibold"><span>${v.name}</span><span>${v.count}</span></div>
+                      <div class="h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                        <div class="h-full bg-emerald-400" style="width:${Math.round((v.count / maxVil) * 100)}%"></div>
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
+              </div>
+            </div>
+          </section>
+
+          ${state.role === "volunteer" ? renderVolunteerPanel() : ""}
+          ${state.role === "ngo" ? renderNgoPanel() : ""}
+          ${state.role === "official" ? renderOfficialPanel() : ""}
+        </div>
+      `;
+    }
+
+    function renderVolunteerPanel() {
+      const pendingList = state.requests.filter(r => r.statusStep < 4).sort((a, b) => b.triageScore - a.triageScore);
+      const checkLabels = state.lang === "te"
+        ? ["ఫోన్ & గుర్తింపు తనిఖీ", "సీల్ & గడువు తనిఖీ", "సరుకు అందజేత", "ఫోటో/OTP నిర్ధారణ"]
+        : ["Verify Recipient Phone", "Check Pack Seal & Expiry", "Hand Over Relief Kits", "Confirm Delivery Receipt"];
+
+      return `
+        <section class="card-surface p-3.5 space-y-3">
+          <h2 class="text-sm font-extrabold text-white">🦺 ${t("volTasksTitle")}</h2>
+          ${pendingList.length === 0 ? `
+            <div class="p-4 text-center text-xs text-emerald-300 bg-[#041021] rounded-xl">🎉 All priority tasks delivered!</div>
+          ` : pendingList.map(req => {
+            const checks = state.checklistState[req.id] || [false, false, false, false];
+            return `
+              <div class="bg-[#041021] border border-[#1e447a] rounded-xl p-3 space-y-2.5">
+                <div class="flex items-start justify-between">
+                  <div>
+                    <div class="text-xs font-extrabold text-white">${req.id} • ${req.village}</div>
+                    <div class="text-[11px] text-slate-300">${escapeHtml(req.name)} • 📦 ${req.item} (👥 ${req.people})</div>
+                  </div>
+                  <span class="text-xs font-black px-2 py-0.5 rounded bg-[#e53935] text-white">${req.triageScore}</span>
+                </div>
+
+                ${!req.acceptedByVolunteer ? `
+                  <button onclick="acceptVolunteerTask('${req.id}')" class="btn-56 w-full bg-[#ff8f1f] text-[#071a33] text-xs">
+                    🙋 <span>${t("acceptTask")}</span>
+                  </button>
+                ` : `
+                  <div class="bg-[#091c38] border border-[#1d4175] rounded-lg p-2 space-y-1.5">
+                    <div class="text-[11px] font-bold text-amber-300">${t("checklistTitle")}</div>
+                    ${checkLabels.map((lbl, i) => `
+                      <label class="flex items-center gap-2 text-xs text-slate-200 cursor-pointer">
+                        <input type="checkbox" ${checks[i] ? "checked" : ""} onchange="toggleChecklist('${req.id}', ${i})" class="w-4 h-4 accent-emerald-400" />
+                        <span>${lbl}</span>
+                      </label>
+                    `).join("")}
+                  </div>
+                  <div class="grid grid-cols-2 gap-2">
+                    <button onclick="openRouteForVillage('${req.village}')" class="btn-56 bg-[#143566] border border-sky-400 text-sky-200 text-xs px-2">
+                      🛣️ <span>${t("seeSafeRoute")}</span>
+                    </button>
+                    <button onclick="markTaskDelivered('${req.id}')" class="btn-56 bg-emerald-500 text-[#041021] text-xs px-2">
+                      ✅ <span>${t("markDelivered")}</span>
+                    </button>
+                  </div>
+                `}
+              </div>
+            `;
+          }).join("")}
+        </section>
+      `;
+    }
+
+    function renderNgoPanel() {
+      const camps = MAP_PINS.filter(p => p.capacity);
+      return `
+        <section class="card-surface p-3.5 space-y-3">
+          <h2 class="text-sm font-extrabold text-amber-300">🤝 ${t("ngoTitle")}</h2>
+          <div class="space-y-2">
+            ${camps.map(c => {
+              const pct = Math.round((c.capacity.used / c.capacity.total) * 100);
+              return `
+                <div class="bg-[#041021] border border-[#1d4175] rounded-xl p-2.5 text-xs space-y-1">
+                  <div class="flex justify-between font-extrabold text-white">
+                    <span>${tx(c.name)}</span>
+                    <span class="text-sky-300">${c.capacity.used}/${c.capacity.total} beds</span>
+                  </div>
+                  <div class="h-2 bg-slate-800 rounded-full overflow-hidden">
+                    <div class="h-full ${pct > 85 ? "bg-[#e53935]" : "bg-emerald-400"}" style="width:${pct}%"></div>
+                  </div>
+                  <div class="text-[11px] text-slate-300">${tx(c.stock)}</div>
+                </div>
+              `;
+            }).join("")}
+          </div>
+          <button onclick="ngoPledgeBatch()" class="btn-56 w-full bg-emerald-500 text-[#041021] text-xs">
+            🍱 <span>${state.lang === "te" ? "NGO నుండి +50 ఆహార కిట్లు జతచేయి" : "Pledge +50 Hot Meal Kits to FCI Pool"}</span>
+          </button>
+        </section>
+      `;
+    }
+
+    function renderOfficialPanel() {
+      const lowStock = SUPPLY_CATALOG.filter(s => s.stock < 250);
+      return `
+        <div class="space-y-3">
+          <!-- Low-Stock Alerts -->
+          <section class="card-surface p-3.5 space-y-2">
+            <h2 class="text-sm font-extrabold text-red-300">📉 ${t("lowStockTitle")}</h2>
+            ${lowStock.map(s => `
+              <div class="bg-[#041021] border border-red-400/60 rounded-xl p-2.5 flex items-center justify-between gap-2 text-xs">
+                <div>
+                  <div class="font-extrabold text-white">${s.emoji} ${tx(s.name)}</div>
+                  <div class="text-red-300 font-bold">${s.stock} ${tx(s.unit)} left • ${s.hub}</div>
+                </div>
+                <button onclick="restockItem('${s.id}')" class="px-3 py-2 rounded-xl bg-[#ff8f1f] text-[#071a33] font-extrabold text-xs shrink-0 min-h-[42px]">
+                  + ${t("restockBtn")}
+                </button>
+              </div>
+            `).join("")}
+          </section>
+
+          <!-- Truck Capacity & Multi-Stop Planning -->
+          <section class="card-surface p-3.5 space-y-2">
+            <h2 class="text-sm font-extrabold text-sky-300">🚚 ${t("fleetTitle")}</h2>
+            ${state.trucks.map(tr => `
+              <div class="bg-[#041021] border border-[#1d4175] rounded-xl p-2.5 text-xs space-y-1">
+                <div class="flex justify-between font-extrabold text-white">
+                  <span>${tr.id} (${tr.capacityKg} kg)</span>
+                  <span class="text-amber-300">${tr.loadPct}% loaded</span>
+                </div>
+                <div class="text-[11px] text-slate-300">🛣️ ${tr.route}</div>
+                <div class="h-1.5 bg-slate-800 rounded-full overflow-hidden">
+                  <div class="h-full bg-sky-400" style="width:${tr.loadPct}%"></div>
+                </div>
+              </div>
+            `).join("")}
+          </section>
+
+          <!-- Approvals Queue -->
+          <section class="card-surface p-3.5 space-y-2">
+            <h2 class="text-sm font-extrabold text-amber-300">⚖️ ${t("approvalsTitle")}</h2>
+            ${state.approvals.map(ap => `
+              <div class="bg-[#041021] border border-[#1d4175] rounded-xl p-2.5 text-xs space-y-2">
+                <div class="font-extrabold text-white">${tx(ap.title)}</div>
+                <div class="text-[11px] text-slate-300">${tx(ap.detail)}</div>
+                ${ap.status === "pending" ? `
+                  <div class="grid grid-cols-2 gap-2">
+                    <button onclick="handleApproval('${ap.id}', 'approved')" class="min-h-[44px] rounded-xl bg-emerald-500 text-[#041021] font-extrabold">${t("approveBtn")}</button>
+                    <button onclick="handleApproval('${ap.id}', 'rejected')" class="min-h-[44px] rounded-xl bg-[#e53935] text-white font-extrabold">${t("rejectBtn")}</button>
+                  </div>
+                ` : `<div class="text-[11px] font-bold text-emerald-300">Status: ${ap.status.toUpperCase()}</div>`}
+              </div>
+            `).join("")}
+          </section>
+
+          <!-- Activity Audit Log -->
+          <section class="card-surface p-3.5 space-y-2">
+            <h2 class="text-sm font-extrabold text-white">🧾 ${t("auditTitle")}</h2>
+            <div class="space-y-1.5 max-h-48 overflow-y-auto">
+              ${state.auditLog.slice(0, 12).map(log => `
+                <div class="bg-[#041021] border border-[#163663] rounded-lg px-2.5 py-1.5 text-[11px] flex justify-between gap-2">
+                  <span class="text-slate-200"><strong class="text-amber-300">${escapeHtml(log.actor)}:</strong> ${escapeHtml(log.action)}</span>
+                  <span class="text-slate-400 shrink-0">${log.time}</span>
+                </div>
+              `).join("")}
+            </div>
+          </section>
+        </div>
+      `;
+    }
+
+    function acceptVolunteerTask(id) {
+      const req = state.requests.find(r => r.id === id);
+      if (req) {
+        req.acceptedByVolunteer = true;
+        req.statusStep = Math.max(req.statusStep, 3);
+        state.auditLog.unshift({ time: currentTimeStr(), actor: "Volunteer", action: `Accepted delivery task ${req.id} (${req.village})` });
+        showToast(`✅ Task ${req.id} accepted! Follow Safe Route.`, "success");
+        render();
+      }
+    }
+    function toggleChecklist(id, idx) {
+      if (!state.checklistState[id]) state.checklistState[id] = [false, false, false, false];
+      state.checklistState[id][idx] = !state.checklistState[id][idx];
+    }
+    function openRouteForVillage(village) {
+      state.routeFrom = village === "Pulivendla Road" ? "Area Hospital" : "FCI Godown";
+      state.routeTo = ["Nandalur", "Penagalur", "Sambepalle", "Pulivendla Road"].includes(village) ? village : "Nandalur";
+      navigate("route");
+    }
+    function markTaskDelivered(id) {
+      const req = state.requests.find(r => r.id === id);
+      if (req) {
+        req.statusStep = 4;
+        state.auditLog.unshift({ time: currentTimeStr(), actor: "Volunteer", action: `Marked ${req.id} DELIVERED in ${req.village}` });
+        showToast(`🎉 ${req.id} marked Delivered!`, "success");
+        render();
+      }
+    }
+    function ngoPledgeBatch() {
+      SUPPLY_CATALOG[0].stock += 50;
+      state.auditLog.unshift({ time: currentTimeStr(), actor: "NGO Partner", action: "Added +50 Food Kits to Rajampet FCI Pool" });
+      showToast("✅ +50 Food Kits added to live inventory!", "success");
+      render();
+    }
+    function restockItem(id) {
+      const item = SUPPLY_CATALOG.find(s => s.id === id);
+      if (item) {
+        item.stock += 100;
+        state.auditLog.unshift({ time: currentTimeStr(), actor: "District Official", action: `Dispatched +100 ${item.id} restock from Kadapa Hub` });
+        showToast(`🚚 +100 ${item.id} restock dispatched!`, "success");
+        render();
+      }
+    }
+    function exportCsvReport() {
+      const headers = ["RequestID", "Name", "Phone", "Village", "Supply", "People", "Urgency", "TriageScore", "StatusStep", "Truck"];
+      const rows = state.requests.map(r => [
+        r.id, `"${r.name}"`, r.phone, `"${r.village}"`, r.item, r.people, r.urgency, r.triageScore,
+        I18N.en.timelineSteps[r.statusStep], r.truck
+      ].join(","));
+      const csv = [headers.join(","), ...rows].join("\n");
+      const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "raksha_rajampet_report.csv";
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      state.auditLog.unshift({ time: currentTimeStr(), actor: "Official Export", action: "Exported raksha_rajampet_report.csv" });
+      showToast("⬇️ Exported raksha_rajampet_report.csv", "success");
+    }
+
+    // =========================================================================
+    // SCREEN 8: ALERTS
+    // =========================================================================
+    function renderAlertCard(a) {
+      const styles = {
+        critical: "bg-red-950/70 border-[#e53935]",
+        high: "bg-orange-950/60 border-[#ff8f1f]",
+        moderate: "bg-amber-950/40 border-amber-400/70",
+        info: "bg-[#041021] border-sky-400/60"
+      };
+      const badge = {
+        critical: "bg-[#e53935] text-white",
+        high: "bg-[#ff8f1f] text-[#071a33]",
+        moderate: "bg-amber-400 text-[#071a33]",
+        info: "bg-sky-400 text-[#071a33]"
+      };
+      return `
+        <article class="rounded-2xl border p-3.5 space-y-2 ${styles[a.level] || styles.info}">
+          <div class="flex items-center justify-between gap-2">
+            <div class="flex items-center gap-2">
+              <span class="text-[10px] font-black uppercase px-2 py-0.5 rounded-full ${badge[a.level] || badge.info}">${a.level}</span>
+              <span class="text-[11px] font-bold text-slate-300">${a.area}</span>
+            </div>
+            <span class="text-[11px] text-slate-400">${a.time}</span>
+          </div>
+          <h3 class="text-sm font-extrabold text-white">${tx(a.title)}</h3>
+          <p class="text-xs text-slate-200 leading-relaxed">${tx(a.body)}</p>
+          <div class="flex items-center gap-2 pt-1">
+            <button onclick="readAlertById('${a.id}')"
+              class="btn-56 px-3 rounded-xl bg-[#143566] border border-sky-400/50 text-sky-200 text-xs font-bold">
+              🔊 ${t("readAloud")}
+            </button>
+            ${a.level === "critical" ? `
+              <button onclick="openEvacuateModal()" class="btn-56 px-3 rounded-xl bg-[#e53935] text-white text-xs font-extrabold">
+                🚨 ${t("previewEvacBtn")}
+              </button>
+            ` : ""}
+          </div>
+        </article>
+      `;
+    }
+
+    function readAlertById(id) {
+      const a = state.alerts.find(x => x.id === id);
+      if (a) readAlertAloud(`${tx(a.title)}. ${tx(a.body)}`);
+    }
+
+    function renderAlerts() {
+      return `
+        <div class="screen-enter space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h1 class="text-lg font-extrabold text-white">🚨 ${t("alertsTitle")}</h1>
+          </div>
+          <div class="grid grid-cols-2 gap-2">
+            <button onclick="triggerLiveAlert(true)" class="btn-56 bg-[#ff8f1f] text-[#071a33] text-xs px-2">
+              🔔 <span>${t("simAlertBtn")}</span>
+            </button>
+            <button onclick="openEvacuateModal()" class="btn-56 bg-[#e53935] text-white text-xs px-2">
+              ⚠️ <span>${t("previewEvacBtn")}</span>
+            </button>
+          </div>
+          <div class="space-y-3">
+            ${state.alerts.map(a => renderAlertCard(a)).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    const LIVE_ALERT_POOL = [
+      {
+        level: "high",
+        area: "Rajampet Railway Underpass",
+        title: { en: "Waterlogging Reported at Underpass", te: "రైల్వే అండర్‌పాస్ వద్ద నీరు నిలిచింది" },
+        body: { en: "Use NH-716 Flyover. Truck T-03 safely diverted.", te: "NH-716 ఫ్లైఓవర్ ఉపయోగించండి. ట్రక్ T-03 మళ్ళించబడింది." }
+      },
+      {
+        level: "moderate",
+        area: "Nandalur Camp",
+        title: { en: "Medical Mobile Van Arriving in 12 mins", te: "మొబైల్ మెడికల్ వ్యాన్ 12 నిమిషాల్లో చేరుతుంది" },
+        body: { en: "Carrying pediatric kits, ORS, and tetanus shots.", te: "పిల్లల మందులు, ORS మరియు టీకాలు వస్తున్నాయి." }
+      },
+      {
+        level: "critical",
+        area: "Cheyyeru Basin",
+        title: { en: "Sluice Gate Release: +12,000 Cusecs", te: "చెయ్యేరు గేట్లు ఎత్తివేత: +12,000 క్యూసెక్కులు" },
+        body: { en: "Stay away from river banks! Evacuate low-lying huts now.", te: "నది ఒడ్డుకు వెళ్ళవద్దు! లోతట్టు గుడిసెలు వెంటనే ఖాళీ చేయండి." }
+      }
+    ];
+    let liveAlertIdx = 0;
+
+    function triggerLiveAlert(manual = false) {
+      const template = LIVE_ALERT_POOL[liveAlertIdx % LIVE_ALERT_POOL.length];
+      liveAlertIdx++;
+      const newAl = {
+        id: "AL-" + Math.floor(10 + Math.random() * 89),
+        level: template.level,
+        time: currentTimeStr(),
+        area: template.area,
+        title: template.title,
+        body: template.body
+      };
+      state.alerts.unshift(newAl);
+      if (state.alerts.length > 10) state.alerts.pop();
+      updateChrome();
+      showToast(`🚨 ${newAl.area}: ${tx(newAl.title)}`, newAl.level === "critical" ? "danger" : "warn");
+      if (manual && newAl.level === "critical") {
+        openEvacuateModal();
+      }
+      if (state.screen === "alerts" || state.screen === "home") {
+        render();
+      }
+    }
+
+    // =========================================================================
+    // MAIN RENDER & BACKGROUND REAL-TIME SIMULATION
+    // =========================================================================
+    function render() {
+      const container = document.getElementById("screen-container");
+      switch (state.screen) {
+        case "home": container.innerHTML = renderHome(); break;
+        case "help": container.innerHTML = renderNeedHelp(); break;
+        case "map": container.innerHTML = renderMap(); break;
+        case "route": container.innerHTML = renderSafeRoute(); break;
+        case "swarm": container.innerHTML = renderAiSwarm(); break;
+        case "chat": container.innerHTML = renderChat(); break;
+        case "dashboard": container.innerHTML = renderDashboard(); break;
+        case "alerts": container.innerHTML = renderAlerts(); break;
+        default: container.innerHTML = renderHome();
+      }
+    }
+
+    // Animate moving trucks smoothly on map & cycle AI swarm highlight
+    setInterval(() => {
+      state.trucks.forEach(tr => {
+        const dx = tr.targetX - tr.x;
+        const dy = tr.targetY - tr.y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 4) {
+          // Reverse patrol back to Rajampet hub
+          const tmpX = tr.targetX, tmpY = tr.targetY;
+          tr.targetX = tr.dir === 1 ? 175 : tmpX;
+          tr.targetY = tr.dir === 1 ? 155 : tmpY;
+          if (tr.dir === 1) {
+            tr.originX = tmpX;
+            tr.originY = tmpY;
+            tr.dir = -1;
+          } else {
+            tr.targetX = tr.originX || 110;
+            tr.targetY = tr.originY || 75;
+            tr.dir = 1;
+          }
+        } else {
+          tr.x += (dx / dist) * 2.2;
+          tr.y += (dy / dist) * 2.2;
+        }
+      });
+      if (state.screen === "map") {
+        render();
+      }
+    }, 1800);
+
+    // Periodic live alert toast every 22 seconds
+    setInterval(() => {
+      triggerLiveAlert(false);
+    }, 22000);
+
+    // Periodic swarm step pulse
+    setInterval(() => {
+      state.activeSwarmStep = (state.activeSwarmStep + 1) % 4;
+      if (state.screen === "swarm") render();
+    }, 3500);
+
+    // Initial boot
+    updateChrome();
+    render();
+  </script>
+</body>
+</html>
